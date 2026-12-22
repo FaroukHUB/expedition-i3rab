@@ -1,0 +1,11 @@
+{
+  "name": "L’expédition de l’I’rab",
+  "short_name": "I’rab",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f7d9c",
+  "theme_color": "#0f7d9c",
+  "icons": [{ "src": "/assets/grade-navigateur.webp", "sizes": "203x256", "type": "image/webp" }]
+}

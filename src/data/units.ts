@@ -1,0 +1,94 @@
+/* Fichier de données pédagogiques. Voir docs/GUIDE-CONTENU.md pour le modifier. */
+import type { Unit } from '../engine/types';
+
+/** Capitaines, équipages et canons. Voir le guide pour ajouter une unité. */
+export const UNITS: Unit[] = [
+  {
+    "id": "inna",
+    "kind": "air",
+    "ar": "إنّ وأخواتها",
+    "fr": "Inna et ses sœurs",
+    "target": "ismInna",
+    "gov": "harfInna",
+    "effect": "nasb",
+    "rule": "r-inna",
+    "captain": "القائد إنّ",
+    "coat": "#c2410c",
+    "canon": "الاسم",
+    "crew": [
+      "إنّ",
+      "أنّ",
+      "كأنّ",
+      "لكنّ",
+      "ليت",
+      "لعلّ"
+    ],
+    "mission": "تنصب المبتدأ فيصير اسمَها",
+    "missionFr": "Met le mubtada au naṣb : il devient son ism."
+  },
+  {
+    "id": "kana",
+    "kind": "air",
+    "ar": "كان وأخواتها",
+    "fr": "Kāna et ses sœurs",
+    "target": "khabarKana",
+    "gov": "fiilNaqis",
+    "effect": "nasb",
+    "rule": "r-kana",
+    "captain": "القائد كان",
+    "coat": "#b45309",
+    "canon": "الخبر",
+    "crew": [
+      "كان",
+      "أصبح",
+      "أمسى",
+      "أضحى",
+      "ظلّ",
+      "بات",
+      "صار",
+      "ليس"
+    ],
+    "mission": "تنصب الخبر فيصير خبرَها",
+    "missionFr": "Met le khabar au naṣb : il devient son khabar."
+  },
+  {
+    "id": "maful",
+    "kind": "air",
+    "ar": "المفعول به",
+    "fr": "Le complément d’objet",
+    "target": "maful",
+    "effect": "nasb",
+    "rule": "r-maful",
+    "captain": "قائد المفعول به",
+    "coat": "#1d4ed8",
+    "canon": "المفعول به",
+    "crew": [],
+    "mission": "تبحث عن الكلمة التي وقع عليها الفعل",
+    "missionFr": "Repère le mot qui reçoit l’action (manṣūb)."
+  },
+  {
+    "id": "jarr",
+    "kind": "sea",
+    "ar": "حروف الجر",
+    "fr": "Les prépositions",
+    "target": "majrur",
+    "gov": "harfJarr",
+    "effect": "jarr",
+    "rule": "r-jarr",
+    "captain": "قائد حروف الجر",
+    "coat": "#1e3a8a",
+    "canon": "بعده",
+    "crew": [
+      "من",
+      "إلى",
+      "عن",
+      "على",
+      "في",
+      "الباء",
+      "الكاف",
+      "اللام"
+    ],
+    "mission": "تجرّ الاسم الذي بعدها",
+    "missionFr": "Met au jarr le nom qui la suit."
+  }
+];
