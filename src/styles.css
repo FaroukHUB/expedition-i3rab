@@ -342,3 +342,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
  .board .island img{width:min(100%,180px)}
  .board .island .lab{margin-top:0}
 }
+
+/* ---- Îles très grandes : chacune la moitié du plateau, bateau au centre entre elles ---- */
+.board .fleet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"boat boat" "n v";column-gap:clamp(8px,2vw,28px);row-gap:0}
+.board .boats{grid-area:boat;justify-self:center;margin-bottom:clamp(-110px,-9vw,-40px);position:relative;z-index:3}
+.board .isl-n{grid-area:n;justify-self:end}
+.board .isl-v{grid-area:v;justify-self:start}
+.board .island{width:100%;align-items:center}
+.board .island img,#game .board .island img{width:100%;max-width:600px;max-height:36vh;object-fit:contain}
+.board .fleet .unit img{width:min(100%,170px)}
+@media(max-width:720px){
+ .board .boats{margin-bottom:0}
+ #game.st-island .board .fleet{grid-template-areas:"n v"}
+ .board .island img,#game .board .island img{max-height:none;width:min(100%,180px)}
+}
+.board .boats{margin-bottom:-14px}
+.board .fleet .unit .lab{font-size:13px}
+.board .island img,#game .board .island img{max-height:min(30vh,300px)}
+.board .fleet .unit img{width:min(100%,140px)}
+@media(max-height:840px) and (min-width:1000px){.board .island img,#game .board .island img{max-height:26vh}.sky .unit img{width:min(100%,104px)}}

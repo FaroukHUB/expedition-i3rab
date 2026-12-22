@@ -458,8 +458,8 @@ export default function Game(p: Props) {
           <div className="deck"><span className="cap">{L(...CAPS[step])}</span><div className="sent">{s.w.map(wordView)}</div>{isFr && <div className="trs">« {s.fr} »</div>}</div>
         </div>
         <div className="fleet">
-          {islandBtn('nominal')}
           <div className="boats">{UNITS.filter(u => u.kind === 'sea').map(unitBtn)}</div>
+          {islandBtn('nominal')}
           {islandBtn('verbal')}
         </div>
         {beamSt && (
