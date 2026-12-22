@@ -312,3 +312,33 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
  #game .cap-card{min-height:72px}
  #game .cap-card img{width:40px;height:68px}
 }
+
+/* ---- Îles agrandies : en bas du plateau, de part et d'autre du bateau ---- */
+.board .mid{display:block;max-width:980px;width:100%;margin:0 auto}
+.board .fleet{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(6px,2vw,24px);margin-top:4px}
+.board .boats{display:flex;align-items:flex-end;gap:8px}
+.board .island{flex-direction:column;align-self:end;padding:0}
+.board .island img{width:100%;max-width:360px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.2))}
+.board .island .lab{margin-top:-14px;font-size:clamp(14px,1.8vw,18px);padding:5px 14px}
+.board .island .lab i{display:block!important}
+@media(min-width:1000px){#game .board .island .lab{font-size:15px}#game .board .island img{max-width:320px}}
+@media(max-width:720px){
+ .board .fleet{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+ .board .island{display:none}
+ #game.st-island .board .island{display:flex}
+ .board .island img{max-width:170px}
+ .board .island .lab i{display:none!important}
+ .board .island .lab{font-size:13px;margin-top:-8px}
+ #game.st-island .board .boats{display:none}
+}
+.board .island .lab{margin-top:2px}
+.board .island img{max-width:none;width:min(100%,380px)}
+.board .fleet{align-items:end;margin-top:auto}
+.board{grid-template-rows:auto auto 1fr}
+.board .fleet{align-self:end}
+@media(min-width:1000px){#game .board .island img{max-width:none;width:min(100%,360px)}}
+@media(max-width:720px){
+ #game.st-island .board .fleet{grid-template-columns:1fr 1fr}
+ .board .island img{width:min(100%,180px)}
+ .board .island .lab{margin-top:0}
+}

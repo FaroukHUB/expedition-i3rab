@@ -423,6 +423,13 @@ export default function Game(p: Props) {
     );
   }
 
+  const islandBtn = (k: Structure) => (
+    <button key={k} className={'island ' + (k === 'nominal' ? 'isl-n' : 'isl-v') + (step === 'island' && !gs.island ? ' can' : '') + (gs.island === k ? ' chosen' : '')} data-isl={k} onClick={() => onIsland(k)}>
+      <Img name={k === 'nominal' ? 'ile-nominale' : 'ile-verbale'} />
+      <span className="lab">{k === 'nominal' ? L('جزيرة الجملة الاسمية', 'Île de la phrase nominale') : L('جزيرة الجملة الفعلية', 'Île de la phrase verbale')}
+        <i><Ar>{k === 'nominal' ? 'الجملة الاسمية' : 'الجملة الفعلية'}</Ar>{isFr ? (k === 'nominal' ? ' · commence par un nom' : ' · commence par un verbe') : ''}</i></span>
+    </button>
+  );
   const unitBtn = (u: Unit) => (
     <button key={u.id} className={'unit' + (step === 'units' && !gs.unitDone[u.id] ? '' : ' idle') + (gs.u === u.id ? ' sel' : '') + (pulseUnit === u.id ? ' pulse' : '') + (beamSt && gs.busy && gs.u === u.id ? ' recoil' : '')}
       data-u={u.id} onClick={() => pickUnit(u.id)} aria-label={u.fr}>
@@ -448,15 +455,13 @@ export default function Game(p: Props) {
       <div className="board" ref={board} style={{ backgroundImage: `url(${asset('fond-mer')})` }}>
         <div className="sky">{UNITS.filter(u => u.kind === 'air').map(unitBtn)}</div>
         <div className="mid">
-          {(['nominal', 'verbal'] as const).map(k => (
-            <button key={k} className={'island ' + (k === 'nominal' ? 'isl-n' : 'isl-v') + (step === 'island' && !gs.island ? ' can' : '') + (gs.island === k ? ' chosen' : '')} data-isl={k} onClick={() => onIsland(k)}>
-              <Img name={k === 'nominal' ? 'ile-nominale' : 'ile-verbale'} />
-              <span className="lab">{k === 'nominal' ? L('جزيرة الجملة الاسمية', 'Île de la phrase nominale') : L('جزيرة الجملة الفعلية', 'Île de la phrase verbale')}
-                <i><Ar>{k === 'nominal' ? 'الجملة الاسمية' : 'الجملة الفعلية'}</Ar>{isFr ? (k === 'nominal' ? ' · commence par un nom' : ' · commence par un verbe') : ''}</i></span>
-            </button>
-          )).reduce<ReactNode[]>((acc, el, i) => (i === 1 ? [...acc, <div className="deck" key="deck"><span className="cap">{L(...CAPS[step])}</span><div className="sent">{s.w.map(wordView)}</div>{isFr && <div className="trs">« {s.fr} »</div>}</div>, el] : [...acc, el]), [])}
+          <div className="deck"><span className="cap">{L(...CAPS[step])}</span><div className="sent">{s.w.map(wordView)}</div>{isFr && <div className="trs">« {s.fr} »</div>}</div>
         </div>
-        <div className="fleet">{UNITS.filter(u => u.kind === 'sea').map(unitBtn)}<div className="unit soon"><span className="lab">{L('وحدات قادمة', 'Bientôt d’autres unités')}</span></div></div>
+        <div className="fleet">
+          {islandBtn('nominal')}
+          <div className="boats">{UNITS.filter(u => u.kind === 'sea').map(unitBtn)}</div>
+          {islandBtn('verbal')}
+        </div>
         {beamSt && (
           <svg className="beam" key={beamSt.n} viewBox={`0 0 ${beamSt.w} ${beamSt.h}`} aria-hidden="true">
             {(() => { const len = Math.hypot(beamSt.x2 - beamSt.x1, beamSt.y2 - beamSt.y1); return (<>
