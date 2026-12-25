@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import * as E from '../src/engine/grammar';
+import { SENTENCES } from '../src/data/sentences';
 
 /* Joue une mission entière avec les bonnes réponses (calculées par le moteur). */
 async function playMission(page: Page, mid: string, opts: { drag?: boolean; mistakes?: boolean } = {}) {
@@ -56,7 +57,7 @@ test('accueil en français, puis bascule en arabe', async ({ page }) => {
   await expect(page.locator('#bStart')).toContainText('ابدأ الرحلة');
 });
 
-for (const mid of ['n1', 'p1', 'v1', 'm1', 'a1', 'i3', 'k3', 'j1', 'a2']) {
+for (const mid of ['n1', 'p1', 'v1', 'm1', 'a1', 'i3', 'k3', 'j1', 'a2', 'h1', 'h3']) {
   test(`mission ${mid} jouable de bout en bout`, async ({ page }) => {
     await page.goto('/'); await page.click('#bMap'); await page.click(`.stop[data-m="${mid}"]`);
     await playMission(page, mid, { drag: mid === 'p1', mistakes: mid === 'i3' });
@@ -82,8 +83,9 @@ test('mode famille compétitif : scores et joueur suivant', async ({ page }) => 
   await page.goto('/'); await page.click('#bFamily'); await page.click('[data-mode=compet]'); await page.click('#pPlus');
   await page.fill('#pn0', 'Salmaan'); await page.click('#bGoFamily');
   await expect(page.locator('.turn')).toContainText('Salmaan');
-  await playMission(page, 'n1');
-  await expect(page.locator('.sheet')).toContainText('Salmaan : +8');
+  const first = SENTENCES[0];
+  await playMission(page, first.id);
+  await expect(page.locator('.sheet')).toContainText('Salmaan : +' + E.missionPoints(first, {}));
   await page.click('[data-act=nextPlayer]');
   await expect(page.locator('.turn')).toContainText('Joueur 2');
 });
@@ -91,7 +93,7 @@ test('mode famille compétitif : scores et joueur suivant', async ({ page }) => 
 test('mode famille coopératif : chacun son étape', async ({ page }) => {
   await page.goto('/'); await page.click('#bFamily'); await page.click('#bGoFamily');
   await page.click('[data-act=next]'); await expect(page.locator('.who')).toContainText('Joueur 1');
-  await page.click('.tray [data-isl="nominal"]'); await page.click('[data-act=next]');
+  await page.click(`.tray [data-isl="${SENTENCES[0].structure}"]`); await page.click('[data-act=next]');
   await expect(page.locator('.who')).toContainText('Joueur 2');
 });
 

@@ -6,13 +6,13 @@ import type { Sentence } from '../engine/types';
 
 export const CHFR: Record<string, string> = {
   nominal: 'Île des noms', damir: 'Baie des pronoms et démonstratifs', verbal: 'Port du passé', mudari: 'Détroit du présent et de l’impératif',
-  inna: 'Ciel de inna et ses sœurs', kana: 'Ciel de kâna et ses sœurs', jarr: 'Mer des prépositions'
+  inna: 'Ciel de inna et ses sœurs', kana: 'Ciel de kâna et ses sœurs', jarr: 'Mer des prépositions', hal: 'Lagon du hâl'
 };
 export const CHSHORT: Record<string, [string, string]> = {
   nominal: ['الأسماء', 'Noms'], damir: ['الضمائر', 'Pronoms'], verbal: ['الماضي', 'Passé'], mudari: ['المضارع', 'Présent'],
-  inna: ['إنّ', 'Inna'], kana: ['كان', 'Kâna'], jarr: ['الجر', 'Jarr']
+  inna: ['إنّ', 'Inna'], kana: ['كان', 'Kâna'], jarr: ['الجر', 'Jarr'], hal: ['الحال', 'Hâl']
 };
-export const CHCOL: Record<string, string> = { nominal: '#2bb0c8', damir: '#0b7a75', verbal: '#ff6b4a', mudari: '#e8590c', inna: '#d9480f', kana: '#b45309', jarr: '#c2255c' };
+export const CHCOL: Record<string, string> = { nominal: '#2bb0c8', damir: '#0b7a75', verbal: '#ff6b4a', mudari: '#e8590c', inna: '#d9480f', kana: '#b45309', jarr: '#c2255c', hal: '#0b7a75' };
 export const FUTFR = ['Pronoms relatifs (الذي، التي)', 'L’adjectif (النعت) : la barque qui suit son bateau', 'Duel et pluriels (هذان، هاتان…)', 'لم، لن، أن : le soukoûn du jazm'];
 export const STEP_LABELS: [string, string][] = [['لاحظ', 'Observer'], ['الجزيرة', 'Île'], ['الوظائف', 'Fonctions'], ['الوحدات', 'Unités'], ['الحركات', 'Harakât'], ['الإعراب', 'I’rab']];
 export const CAPS: Record<string, [string, string]> = {
@@ -22,7 +22,7 @@ export const CAPS: Record<string, [string, string]> = {
 const SHORT: Record<FuncId, string> = {
   mubtada: 'sujet (nominale)', khabar: 'attribut', fiil: 'verbe au passé', fiilMudari: 'verbe au présent', fiilAmr: 'impératif', fail: 'sujet de l’action',
   maful: 'complément d’objet', harfJarr: 'préposition', majrur: 'nom après préposition', ismInna: 'sujet de {N}', khabarInna: 'attribut de {N}',
-  ismKana: 'sujet de {N}', khabarKana: 'attribut de {N}', harfInna: 'particule', fiilNaqis: 'verbe incomplet'
+  ismKana: 'sujet de {N}', khabarKana: 'attribut de {N}', harfInna: 'particule', fiilNaqis: 'verbe incomplet', hal: 'complément d’état'
 };
 export const shortFr = (s: Sentence, f: FuncId) => SHORT[f].replace('{N}', toolTr(s));
 
@@ -31,7 +31,8 @@ export const UFR: Record<string, { cap: string; canon: string; sh: string; img: 
   inna: { cap: 'Capitaine Inna', canon: 'l’ism (le sujet)', sh: 'ism', img: 'inna' },
   kana: { cap: 'Capitaine Kâna', canon: 'le khabar', sh: 'khabar', img: 'kana' },
   maful: { cap: 'Capitaine Maf’oûl bihi', canon: 'le complément', sh: 'complément', img: 'maful' },
-  jarr: { cap: 'Capitaine des prépositions', canon: 'le mot d’après', sh: 'mot suivant', img: 'jarr' }
+  jarr: { cap: 'Capitaine des prépositions', canon: 'le mot d’après', sh: 'mot suivant', img: 'jarr' },
+  hal: { cap: 'Capitaine Hâl', canon: '« comment ? »', sh: 'comment ?', img: 'hal' }
 };
 export const CREWTR: Record<string, string> = {
   'إنّ': 'inna', 'أنّ': 'anna', 'كأنّ': 'ka-anna', 'لكنّ': 'lâkinna', 'ليت': 'layta', 'لعلّ': 'la’alla',

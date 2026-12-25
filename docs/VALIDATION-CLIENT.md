@@ -4,7 +4,30 @@ Ce document liste les règles utilisées, les conventions choisies pour avancer 
 
 ## Règles grammaticales utilisées
 
-Référence principale : **الآجرومية** (ابن آجروم). Les sources sont aussi affichées dans chaque bilan de mission.
+Références retenues avec le client (25/12/2026) :
+
+- **النحو الواضح** (علي الجارم ومصطفى أمين), niveau primaire — ordre des leçons et esprit des exemples.
+- **التحفة السنية بشرح المقدمة الآجرومية** (محمد محيي الدين عبد الحميد), abrégé du د. عصام الدين النقيلي — formulations d’i’rab.
+- Le texte de la **الآجرومية** elle-même.
+
+Les sources sont aussi affichées dans chaque bilan de mission.
+
+### Ce qui a été aligné sur ces livres
+
+- Formule d’i’rab de la Tuhfa : « فاعل مرفوع وعلامة رفعه الضمة الظاهرة **على آخره** » (le « على آخره » a été ajouté partout).
+- Verbe au passé : « فعل ماض مبني على الفتح » ; pronom : « مبني … في محل رفع » — identiques à la Tuhfa.
+- Ordre des zones calqué sur النحو الواضح : passé → présent et impératif → phrase nominale → كان → إنّ → حروف الجر → pronoms et démonstratifs (tome 2, « الإعراب المحلي ») → الحال (niveau secondaire du livre).
+- Nouveau chapitre **الحال** d’après la Âjurrûmiyya et la Tuhfa : nom mansoûb indéfini, après une phrase complète, qui décrit une personne ou une chose définie. 3 missions : جَاءَ الطَّالِبُ مُبْتَسِمًا، رَجَعَ الْوَلَدُ مَسْرُورًا، شَرِبَ الطِّفْلُ الْحَلِيبَ بَارِدًا (cette dernière oblige à distinguer le hâl du maf’oûl bihi).
+
+### Divergence entre les deux livres : l’impératif (à trancher)
+
+- La **Âjurrûmiyya** et la **Tuhfa** disent que l’impératif est **مجزوم أبدًا** (avis des grammairiens de Koufa).
+- **النحو الواضح** dit qu’il est **مبني على السكون** (avis de Bassora, le plus enseigné aujourd’hui).
+- Le jeu utilise pour l’instant **مبني على السكون**. Si le client préfère la formulation de la Âjurrûmiyya, c’est une seule ligne à changer (`src/data/grammar.ts`, fonction `fiilAmr`), mais il faudra aussi adapter l’étape « harakât » (le bouton « mabnî » deviendrait une marque de jazm).
+
+### Limite de lecture
+
+Le PDF de النحو الواضح trouvé en ligne est une suite d’images scannées : son texte n’a pas pu être lu automatiquement. L’ordre des leçons vient d’un recueil de ses règles (« جامع قواعد النحو الواضح »). Pour aligner les exemples mot à mot, il faudra un PDF avec du texte, ou des photos des pages.
 
 | Règle | Source |
 |---|---|
@@ -25,7 +48,7 @@ Niveau couvert : nom singulier régulier, verbe مضارع sans suffixe, marques
 ## Conventions choisies (à confirmer)
 
 1. **Phrases avec كان (et أصبح)** : rangées sur l’île de la **phrase nominale**, selon leur structure d’origine (moubtada’ + khabar). Si l’enfant choisit l’île verbale, la réponse est **acceptée sans pénalité**, avec une explication.
-2. **Formulations d’i’rab** : « فاعل مرفوع وعلامة رفعه الضمة الظاهرة », « مبني على الفتح في محل رفع مبتدأ », « فاعل: ضمير مستتر وجوبًا تقديره «أنت» ». À aligner sur les formulations exactes utilisées en classe.
+2. **Formulations d’i’rab** : « فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره » (Tuhfa), « مبني على الفتح في محل رفع مبتدأ », « فاعل: ضمير مستتر وجوبًا تقديره «أنت» ». À aligner sur les formulations exactes utilisées en classe.
 3. **Sujet caché de l’impératif** : affiché comme une case vide « (أنت) » sous laquelle l’enfant pose la carte « فاعل ».
 4. **Démonstratifs** : seulement هذا / هذه (mabnî). هذان / هاتان (qui se déclinent) sont reportés au niveau « duel ».
 5. **Translittération** : écriture simple pour familles francophones (moubtada’, fâ’il, marfoû’, mansoûb, majroûr, mabnî, soukoûn, tanwîn). Si le client utilise une autre convention (« mubtada »…), elle se change à un seul endroit (`src/data/fr.ts`).

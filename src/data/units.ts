@@ -90,5 +90,20 @@ export const UNITS: Unit[] = [
     ],
     "mission": "تجرّ الاسم الذي بعدها",
     "missionFr": "Met au jarr le nom qui la suit."
+  },
+  {
+    "id": "hal",
+    "kind": "sea",
+    "ar": "الحال",
+    "fr": "Le complément d’état",
+    "target": "hal",
+    "effect": "nasb",
+    "rule": "r-hal",
+    "captain": "قائد الحال",
+    "coat": "#0b7a75",
+    "canon": "كيف؟",
+    "crew": [],
+    "mission": "تبحث عن الكلمة التي تبيّن الهيئة",
+    "missionFr": "Repère le mot qui dit « comment » était quelqu’un pendant l’action (mansoûb)."
   }
 ];

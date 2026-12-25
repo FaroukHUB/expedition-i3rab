@@ -5,7 +5,7 @@ L’enfant commande une expédition : une phrase arabe flotte au milieu de la me
 
 - Interface en **français** par défaut (bouton pour passer en arabe).
 - Chaque mot est traduit, chaque terme est translittéré et expliqué.
-- **22 missions** dans 7 zones, carnet de bord avec tampons et grades.
+- **25 missions** dans 8 zones (ordre calqué sur *النحو الواضح*), formulations alignées sur *التحفة السنية*, carnet de bord avec tampons et grades.
 - **Mode famille** de 2 à 6 joueurs sur le même appareil (coopératif ou compétitif).
 - Aucun compte, aucun serveur : la progression reste sur l’appareil.
 
@@ -55,10 +55,15 @@ Le principe : **les composants n’inventent jamais une analyse**. Ils demandent
 - [docs/GUIDE-CONTENU.md](docs/GUIDE-CONTENU.md) — ajouter une phrase, une règle, une unité, une classe de déclinaison.
 - [docs/VALIDATION-CLIENT.md](docs/VALIDATION-CLIENT.md) — règles utilisées, choix pédagogiques et questions à faire valider.
 
-## État au 22/12/2026
+## Références pédagogiques
+
+- **النحو الواضح** (Ali al-Jârim et Moustafa Amîn), niveau primaire : ordre des leçons, exemples pour enfants.
+- **التحفة السنية بشرح المقدمة الآجرومية** (Mouhyî ad-Dîn ʿAbd al-Hamîd), version abrégée du Dr ʿIsâm ad-Dîn an-Naqîlî : formulations d’i’rab et chapitre du hâl.
+
+## État au 25/12/2026
 
 **Fonctionne :** parcours complet des 22 missions (6 étapes), glisser-déposer des cartes, capitaine → équipier → visée → tir avec animation, harakât avec « mabnî », justification bilingue, bilan, carnet (tampons, 4 grades), mode famille coopératif et compétitif, interface FR/AR, mise en page tablette (panneau latéral) et téléphone.
 
-**Tests :** 108 tests Vitest et 28 parcours Playwright (14 scénarios × tablette et téléphone) passent.
+**Tests :** 118 tests Vitest et 32 parcours Playwright (16 scénarios × tablette et téléphone) passent.
 
 **Reste à faire :** validation des phrases par un enseignant, translittération à confirmer, sons (désactivés par défaut, à fournir), mode hors ligne (PWA avec service worker), nouvelles zones (relatifs, نعت, duel et pluriels, جوازم).

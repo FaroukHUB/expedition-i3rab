@@ -72,6 +72,11 @@ export const RULES: Record<string, Rule> = {
     "fr": "Nom singulier : damma au raf’, fatha au nasb, kasra au jarr.",
     "src": "الآجرومية — باب معرفة علامات الإعراب"
   },
+  "r-hal": {
+    "ar": "الحال اسم منصوب يبيّن هيئة صاحبه، ويكون نكرةً، ويأتي بعد تمام الكلام، وصاحبه معرفة",
+    "fr": "Le hâl est un nom mansoûb qui dit dans quel état était quelqu’un au moment de l’action. Il est indéfini, vient une fois la phrase complète, et la personne (ou la chose) qu’il décrit est définie.",
+    "src": "الآجرومية — باب الحال ؛ التحفة السنية ؛ النحو الواضح (المرحلة الثانوية)"
+  },
   "r-tanwin": {
     "ar": "الاسم النكرة (بلا «ال») يأخذ التنوين، والفعل لا ينوَّن",
     "fr": "Le nom indéfini (sans « al- ») prend le tanwîn ; le verbe, jamais.",

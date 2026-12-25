@@ -33,7 +33,7 @@ export function Home(p: { canResume: boolean; onStart: () => void; onFamily: () 
         <button className="btn" id="bMap" onClick={p.onMap}>{L('الخريطة', 'La carte')}</button>
         <button className="btn" id="bBook" onClick={p.onBook}>{L('دفتر الرحلة', 'Carnet de bord')}</button>
         <button className="btn ghost" id="bRules" onClick={p.onRules}>{L('القواعد', 'Les règles')}</button>
-        <p className="note">{L('٢٢ مهمة في ٧ مناطق', '22 missions dans 7 zones')}</p>
+        <p className="note">{L('٢٥ مهمة في ٨ مناطق', '25 missions dans 8 zones')}</p>
       </div>
     </section>
   );

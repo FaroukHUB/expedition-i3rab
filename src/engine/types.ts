@@ -10,7 +10,7 @@ export type SkillId = 'island' | 'cards' | 'units' | 'irab';
 
 export type FuncId =
   | 'mubtada' | 'khabar' | 'fiil' | 'fiilMudari' | 'fiilAmr' | 'fail' | 'maful'
-  | 'harfJarr' | 'majrur' | 'harfInna' | 'ismInna' | 'khabarInna' | 'fiilNaqis' | 'ismKana' | 'khabarKana';
+  | 'harfJarr' | 'majrur' | 'harfInna' | 'ismInna' | 'khabarInna' | 'fiilNaqis' | 'ismKana' | 'khabarKana' | 'hal';
 
 export interface Mark { ch: string; ar: string; vowel: Vowel | 'sukun'; tanwin: boolean }
 

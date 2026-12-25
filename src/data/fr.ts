@@ -76,6 +76,11 @@ export const FR: FrLayer = {
       "le sujet de « {N} »",
       "Cherche le nom placé juste après « {N} »."
     ],
+    "hal": [
+      "hâl",
+      "le complément d’état : comment était-il au moment de l’action ?",
+      "Cherche le mot qui répond à la question « comment ? » (souriant, content, froid…)."
+    ],
     "khabarKana": [
       "khabar {N}",
       "l’attribut de « {N} »",
@@ -131,6 +136,14 @@ export const FR: FrLayer = {
     "in": "tanwîn kasr"
   },
   "gloss": {
+    "جاء": "est venu",
+    "مبتسم": "souriant",
+    "رجع": "est revenu",
+    "مسرور": "content",
+    "شرب": "a bu",
+    "الطفل": "le petit enfant",
+    "الحليب": "le lait",
+    "بارد": "froid",
     "الطالب": "l’élève",
     "مجتهد": "travailleur",
     "الجو": "le temps",

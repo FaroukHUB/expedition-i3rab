@@ -1,17 +1,8 @@
 /* Fichier de données pédagogiques. Voir docs/GUIDE-CONTENU.md pour le modifier. */
 import type { Chapter, Grade } from '../engine/types';
 
+/** Ordre des zones calqué sur النحو الواضح (primaire tome 1, puis tome 2 pour les pronoms, puis le hâl du niveau secondaire). */
 export const CHAPTERS: Chapter[] = [
-  {
-    "id": "nominal",
-    "ar": "جزيرة الأسماء الظاهرة",
-    "fr": "Phrases nominales (nom apparent)"
-  },
-  {
-    "id": "damir",
-    "ar": "خليج الضمائر والإشارة",
-    "fr": "Nominales avec pronom ou démonstratif"
-  },
   {
     "id": "verbal",
     "ar": "مرفأ الفعل الماضي",
@@ -23,9 +14,9 @@ export const CHAPTERS: Chapter[] = [
     "fr": "Verbales au présent et à l’impératif"
   },
   {
-    "id": "inna",
-    "ar": "سماء إنّ وأخواتها",
-    "fr": "Phrases avec إنّ et ses sœurs"
+    "id": "nominal",
+    "ar": "جزيرة الأسماء الظاهرة",
+    "fr": "Phrases nominales (nom apparent)"
   },
   {
     "id": "kana",
@@ -33,9 +24,24 @@ export const CHAPTERS: Chapter[] = [
     "fr": "Phrases avec كان et ses sœurs"
   },
   {
+    "id": "inna",
+    "ar": "سماء إنّ وأخواتها",
+    "fr": "Phrases avec إنّ et ses sœurs"
+  },
+  {
     "id": "jarr",
     "ar": "بحر حروف الجر",
     "fr": "Phrases avec حرف جر"
+  },
+  {
+    "id": "damir",
+    "ar": "خليج الضمائر والإشارة",
+    "fr": "Nominales avec pronom ou démonstratif"
+  },
+  {
+    "id": "hal",
+    "ar": "بحيرة الحال",
+    "fr": "Phrases avec un hâl (complément d’état)"
   }
 ];
 

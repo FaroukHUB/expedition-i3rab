@@ -83,7 +83,7 @@ export function irab(s: Sentence, w: Word): string {
   let head = label(s, w.f);
   if (w.f === 'majrur' && w.gov) head += ' بـ«' + plain(word(s, w.gov).t) + '»';
   const stWord = head.includes(st.ar) ? '' : ' ' + st.ar;     // « اسم مجرور » contient déjà l'état
-  return head + stWord + ' وعلامة ' + st.sign + ' ' + SIGN_NAMES[signOf(w)!] + ' الظاهرة';
+  return head + stWord + ' وعلامة ' + st.sign + ' ' + SIGN_NAMES[signOf(w)!] + ' الظاهرة على آخره';
 }
 export function irabFr(s: Sentence, w: Word): string {
   const F = FUNCS[w.f];
@@ -91,8 +91,8 @@ export function irabFr(s: Sentence, w: Word): string {
   if (w.mabni) return FR.nat[w.nat!] + ' mabnî sur ' + FR.bina[w.mabni] + ', en position de ' + FR.states[F.state!][1] + ' (fî mahall ' + FR.states[F.state!][1] + ') — ' + labelFr(s, w.f);
   if (F.mabni) return wordLabelFr(s, w) + ', mabnî (invariable) sur ' + FR.bina[F.mabni];
   const head = labelFr(s, w.f);
-  if (w.f === 'majrur' && w.gov) return head + ' par « ' + plain(word(s, w.gov).t) + ' » ; sa marque est ' + FR.signs[signOf(w)!] + ' apparente';
-  return head + ', ' + FR.states[F.state!][0] + ' ; sa marque est ' + FR.signs[signOf(w)!] + ' apparente';
+  if (w.f === 'majrur' && w.gov) return head + ' par « ' + plain(word(s, w.gov).t) + ' » ; sa marque est ' + FR.signs[signOf(w)!] + ' apparente à la fin du mot';
+  return head + ', ' + FR.states[F.state!][0] + ' ; sa marque est ' + FR.signs[signOf(w)!] + ' apparente à la fin du mot';
 }
 
 /** Phrase d'origine avant l'entrée de إنّ / كان (affichage avant → après). */
@@ -175,11 +175,11 @@ export function checkMark(s: Sentence, wid: string, mark: MarkAnswer): { ok: boo
 export const justifyTargets = (s: Sentence) => s.w.filter(w => !FUNCS[w.f].given).map(w => w.id);
 export function justifyOptions(s: Sentence, wid: string): { options: string[]; answer: string; fr: Record<string, string> } {
   const w = word(s, wid), F = FUNCS[w.f], st0 = stateOf(w);
-  const stAr = (st: StateId) => ' ' + STATES[st].ar + ' وعلامة ' + STATES[st].sign + ' ' + SIGN_NAMES[DECLENSIONS.mufrad.sign[st]!] + ' الظاهرة';
-  const stFr = (st: StateId) => ', ' + FR.states[st][0] + ' ; sa marque est ' + FR.signs[DECLENSIONS.mufrad.sign[st]!] + ' apparente';
+  const stAr = (st: StateId) => ' ' + STATES[st].ar + ' وعلامة ' + STATES[st].sign + ' ' + SIGN_NAMES[DECLENSIONS.mufrad.sign[st]!] + ' الظاهرة على آخره';
+  const stFr = (st: StateId) => ', ' + FR.states[st][0] + ' ; sa marque est ' + FR.signs[DECLENSIONS.mufrad.sign[st]!] + ' apparente à la fin du mot';
   const pairs: [string, string][] = [[irab(s, w), irabFr(s, w)]];
   if (w.ghost) {
-    pairs.push(['فاعل مرفوع وعلامة رفعه الضمة الظاهرة', 'fâ’il, marfoû’ ; sa marque est la damma apparente']);
+    pairs.push(['فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره', 'fâ’il, marfoû’ ; sa marque est la damma apparente à la fin du mot']);
     pairs.push(['مفعول به: ضمير مستتر تقديره «' + plain(w.t) + '»', 'maf’oûl bihi : pronom caché « anta »']);
   } else if (w.mabni) {
     pairs.push([w.nat + stAr('raf') + '، وهو ' + label(s, w.f), FR.nat[w.nat!] + stFr('raf') + ' — ' + labelFr(s, w.f)]);
