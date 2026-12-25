@@ -16,6 +16,8 @@ import { CAPS, CHFR, PRAISE, ST, STEP_LABELS, UFR, crewTr, islandMsg, shortFr } 
 import { LangButton, Sheet, type Session } from './common';
 import { Bonus, CardImg, CoinIcon, type BonusResult } from './Cards';
 import { stepCard, treasures } from '../engine/bonus';
+/** Durée d'affichage de la carte Mission en grand (doit suivre l'animation .cardintro du CSS). */
+const CARD_MS = 4000;
 
 type Fb = { kind: 'ok' | 'bad' | 'info'; ar: string; fr: string; arw?: string };
 type Fix = { ar: string; fr: string };
@@ -93,7 +95,7 @@ export default function Game(p: Props) {
     const sc = stepCard(s, name);
     if (sc && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIntro(o => ({ id: sc, n: (o?.n ?? 0) + 1 }));
-      setTimeout(() => setIntro(o => (o?.id === sc ? null : o)), 1900);
+      setTimeout(() => setIntro(o => (o?.id === sc ? null : o)), CARD_MS);
     } else setIntro(null);
     if (name === 'end') finish();
   }

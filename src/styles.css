@@ -366,9 +366,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-
 .gcard{display:block;height:auto;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none}
 .gcard.big{width:min(300px,70vw)}
 .gcard.wide.big{width:min(380px,82vw)}
-.cardintro{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30;animation:cardintro 1.9s ease forwards}
+.cardintro{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30;animation:cardintro 4s ease forwards}
 .cardintro .gcard{box-shadow:0 18px 40px rgba(0,0,0,.45)}
-@keyframes cardintro{0%{opacity:0;transform:scale(.4) rotate(-8deg)}15%{opacity:1;transform:scale(1.05) rotate(2deg)}25%{transform:scale(1) rotate(0)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) translate(40%,40%)}}
+@keyframes cardintro{0%{opacity:0;transform:scale(.4) rotate(-8deg)}7%{opacity:1;transform:scale(1.05) rotate(2deg)}12%{transform:scale(1) rotate(0)}90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) translate(40%,40%)}}
 .stepcard{float:inline-start;margin:0 10px 4px 0;padding:0;border:0;background:none;cursor:pointer}
 .stepcard .gcard{width:70px;border-radius:6px}
 .stepcard .gcard.wide{width:96px}
