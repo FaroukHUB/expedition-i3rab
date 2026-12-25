@@ -3,6 +3,7 @@ import { CHCOL, CHSHORT } from './labels';
 import { useLang } from './i18n';
 import { SENTENCES } from '../data/sentences';
 import type { Sentence } from '../engine/types';
+import { GRADE_CARD } from '../data/cartes';
 
 export const asset = (name: string) => `/assets/${name}.webp`;
 const GRADE_IMG: Record<string, string> = { matelot: 'grade-matelot', navigateur: 'grade-navigateur', lieutenant: 'grade-lieutenant', capitaine: 'grade-capitaine' };
@@ -10,7 +11,7 @@ const GRADE_IMG: Record<string, string> = { matelot: 'grade-matelot', navigateur
 export function Img({ name, alt = '', className }: { name: string; alt?: string; className?: string }) {
   return <img src={asset(name)} alt={alt} className={className} draggable={false} loading="lazy" decoding="async" />;
 }
-export const GradeImg = ({ id }: { id: string }) => <Img name={GRADE_IMG[id]} className="gimg" />;
+export const GradeImg = ({ id }: { id: string }) => (GRADE_CARD[id] ? <Img name={'cartes/' + GRADE_CARD[id]} className="gimg gcardimg" /> : <Img name={GRADE_IMG[id]} className="gimg" />);
 
 export const CannonIcon = () => (
   <svg viewBox="0 0 40 26" aria-hidden="true"><rect x="4" y="6" width="30" height="12" rx="6" fill="currentColor" /><rect x="31" y="4" width="7" height="16" rx="2" fill="#f4c542" /><circle cx="12" cy="20" r="5" fill="currentColor" /></svg>

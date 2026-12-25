@@ -71,3 +71,14 @@ Niveau couvert : nom singulier régulier, verbe مضارع sans suffixe, marques
 9. Faut-il garder l’interface en arabe ?
 10. Les cartes Mission / Événement / Défi / Trésor : jeu de cartes physique en plus, ou seulement dans le jeu ? Les défis ouverts (« invente une phrase ») ne peuvent pas être corrigés automatiquement : validation par les autres joueurs ?
 11. Sons et musique : souhaités ? (désactivés par défaut)
+
+
+## Cartes illustrées (25/12/2026)
+
+Toutes les cartes des deux planches sont dans le jeu. Points à valider :
+
+1. **Deux dessins étaient masqués en vert** sur les planches : « Le pouvoir des transformations — كان » et « Attention aux pirates — le capitaine affirme… ». En attendant les vrais dessins, ils reprennent le dessin de la carte voisine de la même famille (parchemin et plume, bateau). Le texte de la carte pirate a été réécrit à l’identique, car le vert le recouvrait en partie.
+2. **Cartes jouées seulement en mode famille** (les joueurs valident) : « Invente une phrase avec إنّ », « Donne trois exemples de mots مرفوع », « Invente une phrase et donne son île et ses équipages », « Observe la phrase pendant 20 secondes », « Transforme avec كان ».
+3. **Cartes en réserve** : « Ajoute un نعت » et « Phrase négative avec لا » (il faut d’abord ajouter ces leçons) ; la 2ᵉ série de cartes Grade (casquette, veste, couronne) — le jeu utilise la 1ʳᵉ (médaille, casquette, couronne).
+4. **Le grade « Navigateur »** n’a pas de carte : faut-il en dessiner une, ou supprimer ce grade ?
+5. **Netteté** : les cartes viennent de planches de 1080 px, chaque carte fait environ 210 px de large. Des fichiers séparés en haute définition rendraient mieux sur tablette.

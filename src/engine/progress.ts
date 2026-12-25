@@ -11,6 +11,8 @@ export interface ProgressData {
   done: Record<string, { stars: number; errors: number }>;
   skills: Record<SkillId, string[]>;
   last?: string;
+  /** Pièces d'or gagnées (cartes trésor et cartes bonus). */
+  coins?: number;
 }
 
 const blank = (): ProgressData => ({ done: {}, skills: { island: [], cards: [], units: [], irab: [] } });
@@ -42,6 +44,8 @@ export function makeProgress(storage: StorageLike) {
       return { data: read(), newGrades: after.filter(g => !before.includes(g)) };
     },
     grades: () => gradesOf(read()),
+    coins: () => read().coins ?? 0,
+    addCoins(n: number) { if (n <= 0) return; const d = read(); d.coins = (d.coins ?? 0) + n; write(d); },
     next: () => SENTENCES.find(s => !read().done[s.id])?.id ?? null,
     hasAny: () => Object.keys(read().done).length > 0,
     reset() { try { storage.removeItem(STORE_KEY); } catch { /* */ } }

@@ -14,6 +14,8 @@ import { Ar, useLang } from '../ui/i18n';
 import { CannonIcon, GradeImg, Icon, Img, LockIcon, Stamp, Star, asset } from '../ui/art';
 import { CAPS, CHFR, PRAISE, ST, STEP_LABELS, UFR, crewTr, islandMsg, shortFr } from '../ui/labels';
 import { LangButton, Sheet, type Session } from './common';
+import { Bonus, CardImg, CoinIcon, type BonusResult } from './Cards';
+import { stepCard, treasures } from '../engine/bonus';
 
 type Fb = { kind: 'ok' | 'bad' | 'info'; ar: string; fr: string; arw?: string };
 type Fix = { ar: string; fr: string };
@@ -55,7 +57,8 @@ export default function Game(p: Props) {
   const [fx, setFx] = useState<{ wid: string; cls: string; n: number } | null>(null);
   const [pulseUnit, setPulseUnit] = useState<string | null>(null);
   const [beamSt, setBeam] = useState<{ x1: number; y1: number; x2: number; y2: number; w: number; h: number; color: string; ok: boolean; n: number } | null>(null);
-  const [result, setResult] = useState<{ newGrades: string[]; pts: number } | null>(null);
+  const [result, setResult] = useState<ResultData | null>(null);
+  const [intro, setIntro] = useState<{ id: string; n: number } | null>(null);
   const [ghost, setGhost] = useState<{ f: FuncId; x: number; y: number; over: string | null } | null>(null);
   const board = useRef<HTMLDivElement>(null);
   const drag = useRef<{ f: FuncId; x: number; y: number; moved: boolean } | null>(null);
@@ -87,6 +90,11 @@ export default function Game(p: Props) {
     if (name === 'units' && !E.unitsFor(s).length) patch.fb = { kind: 'info', ar: 'لا تحتاج هذه الجملة إلى وحدة: المبتدأ والخبر مرفوعان في الجملة الاسمية البسيطة.', fr: 'Dans une phrase nominale simple, personne ne vient changer les mots : le moubtada’ et le khabar restent marfoû’ (avec la damma).' };
     if (name === 'observe') patch.fb = { kind: 'info', ar: 'الدائرة المنقّطة تعني أن حركة آخر الكلمة مخفيّة: ستجدها بنفسك!', fr: 'Le petit cercle pointillé signifie que la dernière voyelle du mot est cachée : tu vas la retrouver toi-même ! (L’arabe se lit de droite à gauche.)' };
     up(patch);
+    const sc = stepCard(s, name);
+    if (sc && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIntro(o => ({ id: sc, n: (o?.n ?? 0) + 1 }));
+      setTimeout(() => setIntro(o => (o?.id === sc ? null : o)), 1900);
+    } else setIntro(null);
     if (name === 'end') finish();
   }
   useEffect(() => { goStep(0); /* eslint-disable-line */ }, []);
@@ -94,6 +102,7 @@ export default function Game(p: Props) {
 
   function finish() {
     const g = S.current, res = p.P.complete(s.id, g.errors, E.perfectSkills(s, g.errBy)), pts = E.missionPoints(s, g.errBy);
+    const tr = treasures(s, g.errBy); p.P.addCoins(tr.reduce((a, t) => a + t.coins, 0));
     if (session) p.setSession(x => {
       if (!x) return x;
       if (x.mode === 'coop') return { ...x, team: x.team + pts };
@@ -101,7 +110,7 @@ export default function Game(p: Props) {
       return { ...x, players: x.players.map((pl, j) => (j === i ? { ...pl, score: pl.score + pts } : pl)) };
     });
     p.onProgress();
-    setTimeout(() => setResult({ newGrades: res.newGrades, pts }), 450);
+    setTimeout(() => setResult({ newGrades: res.newGrades, pts, treasures: tr }), 450);
   }
 
   /* ---------- étape 2 : île ---------- */
@@ -398,7 +407,7 @@ export default function Game(p: Props) {
     }
     if (step === 'units' && selU && !allUnitsDone) out.push(<button key="back" className="btn" data-act="unitBack" onClick={() => up({ u: null, crewPick: null, aim: null })}>{L('قائد آخر', 'Autre capitaine')}</button>);
     if (canNext) out.push(<button key="next" className="btn main" data-act="next" onClick={next}>{step === 'observe' ? L('انطلق', 'En route !') : jDone ? L('أنهِ المهمة', 'Terminer la mission') : L('التالي', 'Suivant')}</button>);
-    if (step === 'end') out.push(<button key="res" className="btn main" data-act="result" onClick={() => setResult(r => r ?? { newGrades: [], pts: 0 })}>{L('النتيجة', 'Voir le bilan')}</button>);
+    if (step === 'end') out.push(<button key="res" className="btn main" data-act="result" onClick={() => setResult(r => r ?? { newGrades: [], pts: 0, treasures: [] })}>{L('النتيجة', 'Voir le bilan')}</button>);
     return out;
   }
 
@@ -475,12 +484,13 @@ export default function Game(p: Props) {
       </div>
 
       <div className="panel">
-        <div className="instr">{player && session!.mode === 'coop' && <span className="who" style={{ background: player.color }}>{L('دور ', 'À toi, ')}{player.name}</span>}{instruction()}</div>
+        <div className="instr">{stepCard(s, step) && <button className="stepcard" data-sc={stepCard(s, step)!} onClick={() => setIntro(o => ({ id: stepCard(s, step)!, n: (o?.n ?? 0) + 1 }))} aria-label={L('بطاقة المهمة', 'Carte mission')}><CardImg id={stepCard(s, step)!} /></button>}{player && session!.mode === 'coop' && <span className="who" style={{ background: player.color }}>{L('دور ', 'À toi, ')}{player.name}</span>}{instruction()}</div>
         {gs.fb && <div className={'fb ' + gs.fb.kind}>{gs.fb.arw && <span className="arw">{gs.fb.arw}</span>}{L(gs.fb.ar, gs.fb.fr) || gs.fb.fr}</div>}
         <div className="tray">{tray()}</div>
         <div className="acts">{actions()}</div>
       </div>
 
+      {intro && <div className="cardintro" key={intro.n} aria-hidden="true"><CardImg id={intro.id} className="big" /></div>}
       {ghost && <div className="card ghostcard" style={{ left: ghost.x, top: ghost.y, backgroundImage: `url(${asset('carte-parchemin')})` } as CSSProperties}><Ar>{E.label(s, ghost.f)}</Ar></div>}
       {result && <Sheet onClose={() => setResult(null)}><Result {...p} s={s} gs={gs} res={result} /></Sheet>}
     </section>
@@ -488,9 +498,26 @@ export default function Game(p: Props) {
 }
 
 /* ---------------- Bilan de mission ---------------- */
-function Result(p: Props & { s: ReturnType<typeof E.byId>; gs: GS; res: { newGrades: string[]; pts: number } }) {
+interface ResultData { newGrades: string[]; pts: number; treasures: { card: string; coins: number }[] }
+function Result(p: Props & { s: ReturnType<typeof E.byId>; gs: GS; res: ResultData }) {
   const { L, isFr, num } = useLang();
   const { s, gs, session } = p;
+  const [bonus, setBonus] = useState<'none' | 'open' | BonusResult>('none');
+  const [seed] = useState(() => s.id + ':' + Date.now());
+  function bonusDone(r: BonusResult) {
+    if (r.ok) {
+      if (r.first) p.P.addCoins(1);
+      if (session) p.setSession(x => {
+        if (!x) return x;
+        if (x.mode === 'coop') return { ...x, team: x.team + 2 };
+        const i = x.turn % x.players.length;
+        return { ...x, players: x.players.map((pl, j) => (j === i ? { ...pl, score: pl.score + 2 } : pl)) };
+      });
+      p.onProgress();
+    }
+    setBonus(r);
+  }
+  if (bonus === 'open') return <Bonus s={s} family={!!session} seed={seed} onDone={bonusDone} />;
   const n = E.stars(gs.errors), nx = E.nextMission(s.id) ?? SENTENCES[0].id;
   const scoreboard = session && (
     <div className="board5">{session.players.slice().sort((a, b) => b.score - a.score).map(pl => {
@@ -508,6 +535,12 @@ function Result(p: Props & { s: ReturnType<typeof E.byId>; gs: GS; res: { newGra
         <div className="newstamp"><Stamp s={s} fresh /></div>
         <div className="bigs">{E.sentenceText(s)}</div>{isFr && <div style={{ fontWeight: 700 }}>« {s.fr} »</div>}
       </div>
+      {p.res.treasures.length > 0 && <div className="treasures">{p.res.treasures.map(t => (
+        <div className="trez" key={t.card}><CardImg id={t.card} /><b><CoinIcon /> +{num(t.coins)}</b></div>))}
+        <p className="coins-total"><CoinIcon /> {L('مجموع القطع الذهبية: ', 'Tes pièces d’or : ')}{num(p.P.coins())}</p></div>}
+      <div className="bonusbar">{bonus === 'none'
+        ? <button className="btn gold" data-act="draw" onClick={() => setBonus('open')}>{L('اسحب بطاقة إضافية', 'Piocher une carte bonus')}</button>
+        : <p className="bdone">{bonus.ok ? L('بطاقة إضافية ناجحة!', 'Carte bonus réussie !') + (session ? L(' +٢ نقطة', ' +2 points') : '') + (bonus.first ? L(' +١ قطعة ذهبية', ' +1 pièce d’or') : '') : L('بطاقة إضافية: ستنجح في المرة القادمة.', 'Carte bonus : ce sera pour la prochaine fois.')}</p>}</div>
       {p.res.newGrades.map(id => { const g = GRADES.find(x => x.id === id)!; return <div className="promo" key={id}><GradeImg id={id} /><div><b>{L('ترقية! أصبحت «' + g.ar + '»', 'Promotion ! Tu deviens ' + g.fr + ' (' + g.ar + ')')}</b>{L(g.how, g.howFr)}</div></div>; })}
       <table className="res"><thead><tr><th>{L('الكلمة', 'Mot')}</th><th>{L('الوظيفة والإعراب', 'Fonction et i’rab')}</th></tr></thead><tbody>
         {s.w.map(w => { const st = E.stateOf(w), dec = E.isDecl(w); return (

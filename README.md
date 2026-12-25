@@ -55,6 +55,16 @@ Le principe : **les composants n’inventent jamais une analyse**. Ils demandent
 - [docs/GUIDE-CONTENU.md](docs/GUIDE-CONTENU.md) — ajouter une phrase, une règle, une unité, une classe de déclinaison.
 - [docs/VALIDATION-CLIENT.md](docs/VALIDATION-CLIENT.md) — règles utilisées, choix pédagogiques et questions à faire valider.
 
+## Cartes illustrées (planches de la cliente)
+
+Les 41 cartes des deux planches sont découpées dans `public/assets/cartes/` et décrites dans `src/data/cartes.ts` :
+
+- **Mission** : annonce l’étape (île, fonctions s’il y a un maf’oûl bihi, équipages s’il y a une unité, harakât, i’rab).
+- **Trésor** : pièces d’or en fin de mission (bonne île du premier coup : +1 ; tous les tirs justes : +2).
+- **Grade** : Matelot, Lieutenant, Capitaine (pas de carte « Navigateur » sur les planches : image du pack gardée).
+- **Pioche bonus** (bouton « Piocher une carte bonus » dans le bilan) : 17 types de questions vérifiées par le moteur (`src/engine/bonus.ts`) ; en mode famille, aussi 5 cartes validées par les joueurs.
+- **En réserve** : « Ajoute un نعت » et « phrase négative avec لا » (leçons pas encore dans le jeu), et la 2ᵉ série de cartes Grade.
+
 ## Références pédagogiques
 
 - **النحو الواضح** (Ali al-Jârim et Moustafa Amîn), niveau primaire : ordre des leçons, exemples pour enfants.
@@ -64,6 +74,6 @@ Le principe : **les composants n’inventent jamais une analyse**. Ils demandent
 
 **Fonctionne :** parcours complet des 22 missions (6 étapes), glisser-déposer des cartes, capitaine → équipier → visée → tir avec animation, harakât avec « mabnî », justification bilingue, bilan, carnet (tampons, 4 grades), mode famille coopératif et compétitif, interface FR/AR, mise en page tablette (panneau latéral) et téléphone.
 
-**Tests :** 118 tests Vitest et 32 parcours Playwright (16 scénarios × tablette et téléphone) passent.
+**Tests :** 567 tests Vitest et 36 parcours Playwright (18 scénarios × tablette et téléphone) passent.
 
 **Reste à faire :** validation des phrases par un enseignant, translittération à confirmer, sons (désactivés par défaut, à fournir), mode hors ligne (PWA avec service worker), nouvelles zones (relatifs, نعت, duel et pluriels, جوازم).

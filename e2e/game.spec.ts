@@ -65,6 +65,50 @@ for (const mid of ['n1', 'p1', 'v1', 'm1', 'a1', 'i3', 'k3', 'j1', 'a2', 'h1', '
   });
 }
 
+/* Répond à une carte bonus : essaie les choix jusqu'au bon (le jeu ne bloque jamais). */
+async function answerBonus(page: Page) {
+  await page.click('[data-act=bonusGo]');
+  if (await page.locator('[data-act=famOk]').count()) {
+    await expect(page.locator('[data-act=famOk]')).toBeEnabled({ timeout: 25000 });
+    await page.click('[data-act=famOk]');
+  } else {
+    const n = await page.locator('.bopts .opt').count();
+    for (let i = 0; i < n; i++) {
+      const o = page.locator('.bopts .opt').nth(i);
+      if (await o.isDisabled()) continue;
+      await o.click(); await page.waitForTimeout(200);
+      if (await page.locator('.bopts .opt.good').count() || await page.locator('[data-act=bonusEnd]').count()) break;
+    }
+  }
+  await page.click('[data-act=bonusEnd]');
+}
+
+test('cartes illustrées : carte mission, trésors, pièces d’or et carte bonus', async ({ page }) => {
+  await page.goto('/'); await page.click('#bMap'); await page.click('.stop[data-m="v1"]');
+  await page.click('[data-act=next]');
+  await expect(page.locator('.stepcard[data-sc="m-ile"] img')).toBeVisible();
+  await page.goto('/'); await page.click('#bMap'); await page.click('.stop[data-m="v1"]');
+  await playMission(page, 'v1');
+  await expect(page.locator('.trez')).toHaveCount(2);
+  await expect(page.locator('.coins-total')).toContainText('3');
+  await page.click('[data-act=draw]');
+  await expect(page.locator('.bonus .gcard')).toBeVisible();
+  await answerBonus(page);
+  await expect(page.locator('.bdone')).toBeVisible();
+  await expect(page.locator('[data-act=draw]')).toHaveCount(0);
+  await page.goto('/'); await page.click('#bMap');
+  await expect(page.locator('.coins')).toContainText(/[3-4]/);
+});
+
+test('carte bonus en famille : les joueurs valident', async ({ page }) => {
+  await page.goto('/'); await page.click('#bFamily'); await page.click('[data-mode=compet]'); await page.click('#bGoFamily');
+  const first = SENTENCES[0];
+  await playMission(page, first.id);
+  await page.click('[data-act=draw]');
+  await answerBonus(page);
+  await expect(page.locator('.bdone')).toBeVisible();
+});
+
 test('progression sauvegardée, grade, puis réinitialisation', async ({ page }) => {
   await page.goto('/');
   for (const mid of ['n1', 'n2', 'n3', 'p1', 'p2']) {

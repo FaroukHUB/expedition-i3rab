@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Ar, useLang } from '../ui/i18n';
 import { Img, GradeImg, Icon, Stamp, asset } from '../ui/art';
+import { CoinIcon } from './Cards';
 import { CHAPTERS, FUTURE_ZONES, GRADES } from '../data/chapters';
 import { SENTENCES } from '../data/sentences';
 import { UNITS } from '../data/units';
@@ -82,6 +83,7 @@ export function MapScreen({ P, onHome, onBook, onPlay, onReset, langBtn }: { P: 
   return (
     <section id="map" className="scr">
       <ScreenTop title={L('خريطة الرحلة', 'La carte de l’expédition')} onHome={onHome}>
+        <span className="coins" title={L('القطع الذهبية', 'Pièces d’or')}><CoinIcon />{num(P.coins())}</span>
         <button className="ib" onClick={onBook} aria-label={L('دفتر الرحلة', 'Carnet de bord')}>{Icon.book}</button>
         <LangButton onToggle={langBtn} />
       </ScreenTop>
