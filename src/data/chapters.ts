@@ -1,7 +1,7 @@
 /* Fichier de données pédagogiques. Voir docs/GUIDE-CONTENU.md pour le modifier. */
 import type { Chapter, Grade } from '../engine/types';
 
-/** Ordre des zones calqué sur النحو الواضح (primaire tome 1, puis tome 2 pour les pronoms, puis le hâl du niveau secondaire). */
+/** Ordre des zones calqué sur النحو الواضح (primaire tome 1 : verbes, phrase nominale, لن/لم, كان, إنّ, prépositions, نعت ; tome 2 : pronoms, relatifs, duel et pluriels ; puis le hâl du niveau secondaire). */
 export const CHAPTERS: Chapter[] = [
   {
     "id": "verbal",
@@ -19,6 +19,11 @@ export const CHAPTERS: Chapter[] = [
     "fr": "Phrases nominales (nom apparent)"
   },
   {
+    "id": "jazm",
+    "ar": "شعاب لن ولم ولا",
+    "fr": "Le présent avec lan, lam et lâ"
+  },
+  {
     "id": "kana",
     "ar": "سماء كان وأخواتها",
     "fr": "Phrases avec كان et ses sœurs"
@@ -34,9 +39,24 @@ export const CHAPTERS: Chapter[] = [
     "fr": "Phrases avec حرف جر"
   },
   {
+    "id": "naat",
+    "ar": "خليج النعت",
+    "fr": "Le na’t (l’adjectif)"
+  },
+  {
     "id": "damir",
     "ar": "خليج الضمائر والإشارة",
     "fr": "Nominales avec pronom ou démonstratif"
+  },
+  {
+    "id": "mawsul",
+    "ar": "مرفأ الأسماء الموصولة",
+    "fr": "Les pronoms relatifs (alladhî, allatî)"
+  },
+  {
+    "id": "muthanna",
+    "ar": "أرخبيل المثنى والجمع",
+    "fr": "Le duel et les pluriels"
   },
   {
     "id": "hal",
@@ -47,20 +67,24 @@ export const CHAPTERS: Chapter[] = [
 
 export const FUTURE_ZONES = [
   {
-    "ar": "الأسماء الموصولة",
-    "fr": "Pronoms relatifs (الذي، التي) — صلة et sujet caché"
+    "ar": "الأسماء الخمسة",
+    "fr": "Les cinq noms (أبو، أخو…)"
   },
   {
-    "ar": "النعت",
-    "fr": "L’adjectif (تابع) — la barque qui suit son bateau"
+    "ar": "الممنوع من الصرف",
+    "fr": "Les noms sans tanwîn (أحمد، مساجد…)"
   },
   {
-    "ar": "المثنى والجمع",
-    "fr": "Duel et pluriels (هذان، هاتان…)"
+    "ar": "الأفعال الخمسة",
+    "fr": "Les cinq verbes (يكتبون، تكتبين…)"
   },
   {
-    "ar": "الجوازم والنواصب",
-    "fr": "لم، لن، أن : le sukūn de jazm"
+    "ar": "نائب الفاعل",
+    "fr": "Le passif : le remplaçant du fâ’il"
+  },
+  {
+    "ar": "العطف والتوكيد والبدل",
+    "fr": "Les autres mots « suiveurs » (توابع)"
   }
 ];
 

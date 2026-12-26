@@ -82,3 +82,20 @@ Toutes les cartes des deux planches sont dans le jeu. Points à valider :
 3. **Cartes en réserve** : « Ajoute un نعت » et « Phrase négative avec لا » (il faut d’abord ajouter ces leçons) ; la 2ᵉ série de cartes Grade (casquette, veste, couronne) — le jeu utilise la 1ʳᵉ (médaille, casquette, couronne).
 4. **Le grade « Navigateur »** n’a pas de carte : faut-il en dessiner une, ou supprimer ce grade ?
 5. **Netteté** : les cartes viennent de planches de 1080 px (environ 210 px par carte) ; elles ont été agrandies 4 fois avec Real-ESRGAN (voir scripts/agrandir-cartes). Les fichiers originaux en haute définition resteraient le meilleur résultat.
+
+
+## Nouvelles zones (26/12/2026)
+
+16 missions ajoutées, avec 10 nouvelles règles et 2 nouveaux capitaines (Lan, Lam) :
+
+- **Le présent avec لن، لم et لا** (4 missions) : لن rend le présent mansoûb (fatha), لم le rend majzoûm (soukoûn), لا ne change rien (marfoû’).
+- **Le نعت** (3 missions) : il suit son منعوت en raf’, nasb et jarr, et en « ال » / tanwîn (texte de la Âjurrûmiyya).
+- **Les pronoms relatifs الذي / التي** (3 missions) : mabnî sur le soukoûn, « en position de raf’ » comme moubtada’ ou comme khabar ; sujet caché « هو / هي » (مستتر جوازًا).
+- **Le duel et les pluriels** (6 missions) : alif / yâ’ pour le duel, wâw / yâ’ pour le pluriel masculin, kasra au nasb pour le pluriel féminin, pluriel irrégulier comme le singulier. L’i’rab dit « نيابة عن الضمة لأنه مثنى ».
+
+Points à valider :
+
+1. **Noms des zones (provisoires)** : Récif de lan, lam et lâ ; Golfe du na’t ; Anse des pronoms relatifs ; Archipel du duel et des pluriels.
+2. **Choix des phrases** : pour éviter des règles pas encore vues, aucune phrase n’a لم devant un mot en « ال » (le soukoûn deviendrait une kasra : لَمْ يَكْتُبِ الطَّالِبُ), ni de nom propre sans tanwîn (أحمد).
+3. **Les capitaines Lan et Lam** utilisent provisoirement l’avion du complément d’objet en violet : il faudra leurs propres dessins.
+4. **Cartes de la cliente** « Ajoute un نعت » et « Phrase négative avec لا » : maintenant jouées en mode famille.

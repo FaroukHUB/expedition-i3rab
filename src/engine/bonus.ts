@@ -9,7 +9,7 @@ import { UNITS } from '../data/units';
 import { CARDS, type GameCard } from '../data/cartes';
 import { FR } from '../data/fr';
 import * as E from './grammar';
-import type { FuncId, MarkAnswer, MarkId, Sentence, Unit, Vowel, Word } from './types';
+import type { FuncId, MarkAnswer, MarkId, Sentence, StateId, Unit, Word } from './types';
 
 export type BonusKind =
   | 'firstWord' | 'countWords' | 'findVerb' | 'findFail' | 'findJarr'
@@ -35,9 +35,8 @@ const qf = (w: Word) => '« ' + E.plain(w.t) + ' »';
 const visible = (s: Sentence) => s.w.filter(w => !w.ghost);
 const toks = (s: Sentence, over: Record<string, Partial<Tok>> = {}): Tok[] => visible(s).map(w => ({ wid: w.id, text: E.render(w), ...over[w.id] }));
 const wordOpts = (s: Sentence, except: string[] = []): BOpt[] => visible(s).filter(w => !except.includes(w.id)).map(w => ({ id: w.id, ar: E.render(w), fr: E.gloss(w) }));
-const VOWEL_MARK: Record<Vowel, 'u' | 'a' | 'i'> = { damma: 'u', fatha: 'a', kasra: 'i' };
-/** Marque qu'aurait le mot s'il portait cette voyelle (tanwîn si nom indéfini). */
-const markWith = (w: Word, v: Vowel): MarkId => (w.def || FUNCS[w.f].verb ? VOWEL_MARK[v] : (VOWEL_MARK[v] + 'n') as MarkId);
+/** Marque qu'aurait le mot dans un autre état (même déclinaison, tanwîn compris). */
+const asState = (w: Word, st: StateId): MarkAnswer => E.expectedMark({ ...w, st });
 const isTool = (s: Sentence, tool: string) => s.w.some(w => w.f === 'harfInna' && E.plain(w.t) === tool);
 const INNA = 'إن';
 
@@ -72,7 +71,7 @@ function build(kind: BonusKind, s: Sentence, seed: string): Omit<BonusQ, 'kind' 
         why: [q(w) + ' حرف جر، والاسم بعده مجرور.', qf(w) + ' est une préposition (harf jarr) : le nom qui la suit devient majroûr.'] };
     }
     case 'whyIsland': {
-      if (s.ambiguous || s.nasikh === 'kana') return null;
+      if (s.ambiguous || s.nasikh === 'kana' || (s.structure === 'verbal' && !FUNCS[vis[0].f].verb)) return null;
       const first = vis[0], ans = s.nasikh === 'inna' ? 'inna' : s.structure === 'nominal' ? 'nom' : 'verbe';
       const isl = s.structure === 'nominal' ? ['جزيرة الجملة الاسمية', 'l’île de la phrase nominale'] : ['جزيرة الجملة الفعلية', 'l’île de la phrase verbale'];
       return {
@@ -101,25 +100,27 @@ function build(kind: BonusKind, s: Sentence, seed: string): Omit<BonusQ, 'kind' 
       const orig = E.original(s)!, ism = orig.find(w => w.f === 'mubtada')!, kh = orig.find(w => w.f === 'khabar')!;
       const txt = (m: Record<string, MarkAnswer>) => orig.map(w => E.render(w, m[w.id])).join(' ');
       const cands: BOpt[] = [{ id: 'ok', ar: txt({}) }];
-      if (E.isDecl(ism)) cands.push({ id: 'ismNasb', ar: txt({ [ism.id]: markWith(ism, 'fatha') }) });
-      if (E.isDecl(kh)) cands.push({ id: 'khNasb', ar: txt({ [kh.id]: markWith(kh, 'fatha') }) });
+      if (E.isDecl(ism)) cands.push({ id: 'ismNasb', ar: txt({ [ism.id]: asState(ism, 'nasb') }) });
+      if (E.isDecl(kh)) cands.push({ id: 'khNasb', ar: txt({ [kh.id]: asState(kh, 'nasb') }) });
       return { ask: ['ماذا يحدث لو حذفنا «إنّ»؟ اختر الجملة الصحيحة.', 'Que se passerait-il si on retirait « إنّ » ? Choisis la bonne phrase.'], show: toks(s),
         options: E.shuffle(cands, seed), answer: 'ok',
         why: ['بحذف «إنّ» يرجع اسمها مبتدأً مرفوعًا، ويبقى الخبر مرفوعًا.', 'Sans « إنّ », son ism redevient un moubtada’ marfoû’ (avec la damma), et le khabar reste marfoû’.'] };
     }
     case 'whoChanged': {
-      const tgt = vis.find(w => ['ismInna', 'khabarKana', 'majrur', 'maful'].includes(w.f) && E.isDecl(w)); if (!tgt) return null;
-      const gov = tgt.f === 'majrur' ? E.word(s, tgt.gov!) : s.w.find(w => (tgt.f === 'ismInna' ? w.f === 'harfInna' : tgt.f === 'khabarKana' ? w.f === 'fiilNaqis' : FUNCS[w.f].verb));
+      const tgt = vis.find(w => ['ismInna', 'khabarKana', 'majrur', 'maful', 'fiilMudariNasb', 'fiilMudariJazm'].includes(w.f) && E.isDecl(w)); if (!tgt) return null;
+      const GOV: Partial<Record<FuncId, FuncId>> = { ismInna: 'harfInna', khabarKana: 'fiilNaqis', fiilMudariNasb: 'harfNasb', fiilMudariJazm: 'harfJazm' };
+      const gov = tgt.f === 'majrur' ? E.word(s, tgt.gov!) : GOV[tgt.f] ? s.w.find(w => w.f === GOV[tgt.f]) : s.w.find(w => FUNCS[w.f].verb);
       if (!gov || gov.ghost) return null;
       const st = E.stateOf(tgt)!, sign = FR.signs[E.signOf(tgt)!];
-      return { ask: ['من غيّر حركة آخر ' + q(tgt) + '؟', 'Le mot ' + qf(tgt) + ' finit par ' + sign + '. Qui a provoqué ce changement de haraka ?'], show: toks(s, { [tgt.id]: { hi: true } }),
+      const stA = { raf: 'مرفوعًا', nasb: 'منصوبًا', jarr: 'مجرورًا', jazm: 'مجزومًا' }[st], stF = FR.states[st][0];
+      return { ask: ['من غيّر حركة آخر ' + q(tgt) + '؟', 'Le mot ' + qf(tgt) + ' finit par ' + sign + '. Qui a provoqué ce changement ?'], show: toks(s, { [tgt.id]: { hi: true } }),
         options: wordOpts(s, [tgt.id]), answer: gov.id,
-        why: [q(gov) + ' هو الذي جعل ' + q(tgt) + ' ' + (st === 'jarr' ? 'مجرورًا' : 'منصوبًا') + '.', qf(gov) + ' (' + E.gloss(gov) + ') a rendu ' + qf(tgt) + ' ' + (st === 'jarr' ? 'majroûr' : 'mansoûb') + ' : c’est lui qui a changé sa dernière voyelle.'] };
+        why: [q(gov) + ' هو الذي جعل ' + q(tgt) + ' ' + stA + '.', qf(gov) + ' (' + E.gloss(gov) + ') a rendu ' + qf(tgt) + ' ' + stF + ' : c’est lui qui a changé sa fin.'] };
     }
     case 'missingHaraka': {
       const decl = vis.filter(E.isDecl); if (!decl.length) return null;
       const w = E.shuffle(decl, seed)[0], exp = E.expectedMark(w) as MarkId;
-      const set: MarkId[] = w.def || FUNCS[w.f].verb ? ['u', 'a', 'i', 'sk'] : ['un', 'an', 'in'];
+      const set: MarkId[] = E.declOf(w).suffix ? ['aa', 'ww', 'yy', 'u'] : w.def || FUNCS[w.f].verb || E.declOf(w).noTanwin ? ['u', 'a', 'i', 'sk'] : ['un', 'an', 'in'];
       return { ask: ['اختفت حركة! ما الحركة الناقصة؟', 'Une haraka a disparu ! Laquelle manque à la fin de ' + qf(w) + ' ?'], show: toks(s, { [w.id]: { text: E.render(w, null), miss: true, hi: true } }),
         options: set.map(m => ({ id: m, ar: '◌' + MARKS[m].ch + ' ' + MARKS[m].ar, fr: FR.marks[m] })), answer: exp,
         why: ['«' + E.render(w) + '» ' + E.label(s, w.f) + '، وعلامته ' + MARKS[exp].ar + '.', '« ' + E.render(w) + ' » est ' + E.labelFr(s, w.f) + ' : il prend ' + FR.marks[exp] + '.'] };
@@ -131,6 +132,7 @@ function build(kind: BonusKind, s: Sentence, seed: string): Omit<BonusQ, 'kind' 
       const inna: Word = { id: 'inna', t: 'إِنَّ', f: 'harfInna' };
       const ism: Word = { ...mb, f: 'ismInna' }, khb: Word = { ...kh, f: 'khabarInna' };
       const txt = (a: MarkAnswer, b: MarkAnswer) => [E.render(inna), E.render(ism, a), E.render(khb, b)].join(' ');
+      const markWith = (w: Word, v: 'damma' | 'fatha') => asState(w, v === 'damma' ? 'raf' : 'nasb');
       return { ask: ['حوّل هذه الجملة الاسمية بـ«إنّ». ما الجملة الصحيحة؟', 'Transforme cette phrase nominale avec « إنّ ». Quelle est la bonne phrase ?'], show: toks(s),
         options: E.shuffle([
           { id: 'ok', ar: txt(E.expectedMark(ism), E.expectedMark(khb)) },
@@ -158,8 +160,12 @@ function build(kind: BonusKind, s: Sentence, seed: string): Omit<BonusQ, 'kind' 
     }
     case 'swapped': {
       const decl = vis.filter(E.isDecl);
+      const swap = (a: Word, b: Word) => asState(a, E.stateOf(b)!);
       const pairs: [Word, Word][] = [];
-      decl.forEach((a, i) => decl.slice(i + 1).forEach(b => { if (E.signOf(a) !== E.signOf(b)) pairs.push([a, b]); }));
+      decl.forEach((a, i) => decl.slice(i + 1).forEach(b => {
+        const ma = swap(a, b), mb = swap(b, a);
+        if (E.stateOf(a) !== E.stateOf(b) && ma !== 'mabni' && mb !== 'mabni' && ma !== E.expectedMark(a) && mb !== E.expectedMark(b)) pairs.push([a, b]);
+      }));
       if (!pairs.length) return null;
       const [a, b] = E.shuffle(pairs, seed)[0];
       const allPairs: [Word, Word][] = [];
@@ -168,17 +174,19 @@ function build(kind: BonusKind, s: Sentence, seed: string): Omit<BonusQ, 'kind' 
       const others = E.shuffle(allPairs.filter(p => key(p) !== key([a, b])), seed + 'p').slice(0, 2);
       const opt = (p: [Word, Word]): BOpt => ({ id: key(p), ar: E.plain(p[0].t) + ' + ' + E.plain(p[1].t), fr: E.plain(p[0].t) + ' et ' + E.plain(p[1].t) });
       return { ask: ['تبادلت كلمتان حركتيهما! ما هما؟', 'Deux mots ont échangé leurs harakât ! Lesquels ?'],
-        show: toks(s, { [a.id]: { text: E.render(a, markWith(a, E.signOf(b)!)) }, [b.id]: { text: E.render(b, markWith(b, E.signOf(a)!)) } }),
+        show: toks(s, { [a.id]: { text: E.render(a, swap(a, b)) }, [b.id]: { text: E.render(b, swap(b, a)) } }),
         options: E.shuffle([opt([a, b]), ...others.map(opt)], seed + 'o'), answer: key([a, b]),
         why: ['الصواب: «' + E.render(a) + '» و«' + E.render(b) + '».', 'La bonne écriture : « ' + E.render(a) + ' » (' + E.labelFr(s, a.f) + ') et « ' + E.render(b) + ' » (' + E.labelFr(s, b.f) + ').'] };
     }
     case 'claimNominal': {
       if (s.ambiguous) return null;
-      const yes = s.structure === 'nominal', first = vis[0];
+      const yes = s.structure === 'nominal', first = vis[0], verb = vis.find(w => FUNCS[w.f].verb) ?? first;
       return { ask: ['يقول القائد إن هذه الجملة اسمية. هل هو على حق؟', 'Le capitaine affirme que cette phrase est nominale. A-t-il raison ?'], show: toks(s),
         options: [{ id: 'oui', ar: 'نعم', fr: 'Oui, il a raison' }, { id: 'non', ar: 'لا', fr: 'Non, il se trompe' }], answer: yes ? 'oui' : 'non',
         why: yes ? ['نعم، الجملة اسمية' + (s.nasikh ? ': «' + E.plain(first.t) + '» دخلت على مبتدأ وخبر.' : ': تبدأ باسم.'), 'Oui : la phrase est nominale' + (s.nasikh ? ', « ' + E.plain(first.t) + ' » est entré sur un moubtada’ et un khabar.' : ', elle commence par un nom.')]
-          : ['لا، الجملة فعلية: تبدأ بفعل ' + q(first) + '.', 'Non : la phrase est verbale, elle commence par le verbe ' + qf(first) + '.'] };
+          : FUNCS[first.f].verb
+            ? ['لا، الجملة فعلية: تبدأ بفعل ' + q(first) + '.', 'Non : la phrase est verbale, elle commence par le verbe ' + qf(first) + '.']
+            : ['لا، الجملة فعلية: ' + q(first) + ' حرف، وبعده الفعل ' + q(verb) + '.', 'Non : la phrase est verbale. ' + qf(first) + ' est une petite particule, et juste après vient le verbe ' + qf(verb) + '.'] };
     }
     case 'irabNoHelp': {
       const ids = E.justifyTargets(s).filter(id => !E.word(s, id).ghost); if (!ids.length) return null;

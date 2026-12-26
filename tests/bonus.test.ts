@@ -73,7 +73,7 @@ t('haraka manquante = marque attendue, avec tanwîn si indéfini', () => SENTENC
   const q = makeBonus('missingHaraka', s, s.id); if (!q) return;
   const tok = q.show!.find(x => x.miss)!, w = G.word(s, tok.wid);
   assert.strictEqual(q.answer, G.expectedMark(w));
-  assert.strictEqual(q.options.some(o => o.id.endsWith('n')), !w.def && !FUNCS[w.f].verb);
+  assert.strictEqual(q.options.some(o => o.id.endsWith('n')), !w.def && !FUNCS[w.f].verb && !G.declOf(w).noTanwin);
 }));
 t('transformer avec إنّ : n1 → إِنَّ الطَّالِبَ مُجْتَهِدٌ ; p1 exclu (pronom)', () => {
   const q = makeBonus('toInna', G.byId('n1'), 'x')!;
@@ -113,8 +113,8 @@ t('i’rab sans aide : la réponse est l’i’rab du moteur', () => SENTENCES.f
   const q = makeBonus('irabNoHelp', s, s.id)!, tok = q.show!.find(x => x.hi)!;
   assert.strictEqual(optText(q, q.answer), G.irab(s, G.word(s, tok.wid)));
 }));
-t('deux équipages : seulement h3 (complément d’objet + hâl)', () => {
-  assert.deepStrictEqual(SENTENCES.filter(s => makeBonus('twoUnits', s, 'x')).map(s => s.id), ['h3']);
+t('deux équipages : l4 (لن + complément d’objet) et h3 (complément d’objet + hâl)', () => {
+  assert.deepStrictEqual(SENTENCES.filter(s => makeBonus('twoUnits', s, 'x')).map(s => s.id).sort(), ['h3', 'l4']);
   assert.strictEqual(makeBonus('twoUnits', G.byId('h3'), 'x')!.answer, 'hal+maful');
 });
 

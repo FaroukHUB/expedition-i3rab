@@ -1,18 +1,22 @@
 /* Types partagés par les données pédagogiques et le moteur. */
 
-export type MarkId = 'u' | 'a' | 'i' | 'sk' | 'un' | 'an' | 'in';
+/** Marques finales. aa / ww / yy : lettres (ألف، واو، ياء) qui remplacent les voyelles (duel, pluriel masculin). */
+export type MarkId = 'u' | 'a' | 'i' | 'sk' | 'un' | 'an' | 'in' | 'aa' | 'ww' | 'yy';
 export type MarkAnswer = MarkId | 'mabni';
-export type StateId = 'raf' | 'nasb' | 'jarr';
+export type StateId = 'raf' | 'nasb' | 'jarr' | 'jazm';
 export type Vowel = 'damma' | 'fatha' | 'kasra';
+/** Signe d'i'rab : une voyelle, le soukoûn, ou une lettre (marque secondaire). */
+export type Sign = Vowel | 'sukun' | 'alif' | 'waw' | 'ya';
 export type Structure = 'nominal' | 'verbal';
 export type StepId = 'observe' | 'island' | 'cards' | 'units' | 'harakat' | 'justify' | 'end';
 export type SkillId = 'island' | 'cards' | 'units' | 'irab';
 
 export type FuncId =
   | 'mubtada' | 'khabar' | 'fiil' | 'fiilMudari' | 'fiilAmr' | 'fail' | 'maful'
-  | 'harfJarr' | 'majrur' | 'harfInna' | 'ismInna' | 'khabarInna' | 'fiilNaqis' | 'ismKana' | 'khabarKana' | 'hal';
+  | 'harfJarr' | 'majrur' | 'harfInna' | 'ismInna' | 'khabarInna' | 'fiilNaqis' | 'ismKana' | 'khabarKana' | 'hal'
+  | 'naat' | 'harfNasb' | 'harfJazm' | 'harfNafy' | 'fiilMudariNasb' | 'fiilMudariJazm';
 
-export interface Mark { ch: string; ar: string; vowel: Vowel | 'sukun'; tanwin: boolean }
+export interface Mark { ch: string; ar: string; vowel: Sign; tanwin: boolean }
 
 export interface Func {
   /** Nom arabe ; « {N} » est remplacé par l'outil (إنّ، لعلّ، كان، أصبح…). */
@@ -48,7 +52,13 @@ export interface Word {
   lab?: string;
   /** Sujet caché (ضمير مستتر) affiché comme une place vide. */
   ghost?: boolean;
+  /** Sujet caché facultatif (مستتر جوازًا : هو، هي) ; sinon obligatoire (وجوبًا : أنت). */
+  jawaz?: boolean;
   decl?: string;
+  /** Na’t (نعت) : id du mot qu'il qualifie (المنعوت). */
+  of?: string;
+  /** État imposé par la phrase (نعت : même état que son منعوت). */
+  st?: StateId;
 }
 
 export interface Sentence {
@@ -92,13 +102,23 @@ export interface Unit {
 export interface Chapter { id: string; ar: string; fr: string }
 export interface Grade { id: string; ar: string; fr: string; skill: SkillId; need: number; how: string; howFr: string }
 
-export type DeclensionTable = Record<string, { ar: string; sign: Partial<Record<StateId, Vowel>> }>;
+export interface Declension {
+  ar: string;
+  sign: Partial<Record<StateId, Sign>>;
+  /** Jamais de tanwîn (duel, pluriel masculin). */
+  noTanwin?: boolean;
+  /** Terminaison écrite pour une marque-lettre (ex. aa → « َانِ »). */
+  suffix?: Partial<Record<MarkId, string>>;
+  /** Raison de la marque secondaire (« لأنه مثنى »), en arabe et en français. */
+  why?: [string, string];
+}
+export type DeclensionTable = Record<string, Declension>;
 
 export interface FrLayer {
   /** [translittération, sens, consigne de recherche] — « {N} » = outil (inna, kâna…). */
   funcs: Record<FuncId, [string, string, string]>;
   states: Record<StateId, [string, string]>;
-  signs: Record<Vowel, string>;
+  signs: Record<Sign, string>;
   bina: Record<string, string>;
   nat: Record<string, string>;
   labs: Record<string, string>;

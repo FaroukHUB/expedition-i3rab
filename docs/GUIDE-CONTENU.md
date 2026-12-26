@@ -30,10 +30,15 @@ Règles d’écriture des mots :
 - **Pronom ou démonstratif** : ajouter `nat` et `mabni`, par exemple `{ t: 'هُوَ', f: 'mubtada', nat: 'ضمير منفصل', mabni: 'الفتح' }`.
 - **Nom après une préposition** : `f: 'majrur'` et `gov: 'w3'` (id de la préposition).
 - **Sujet caché de l’impératif** : `{ id: 'g1', t: 'أَنْتَ', f: 'fail', ghost: true }`.
+- **Sujet caché facultatif** (après الذي / التي) : `{ id: 'g1', t: 'هُوَ', f: 'fail', ghost: true, jawaz: true }` (ou `هِيَ`).
+- **Pronom relatif** : `{ t: 'الَّذِي', f: 'mubtada', nat: 'اسم موصول', mabni: 'السكون' }`.
+- **نعت** : `{ t: 'الْكَبِير', f: 'naat', def: true, of: 'w4', st: 'jarr' }` — `of` = id du منعوت (juste avant), `st` = son état. Le contrôle refuse un نعت qui ne suit pas son منعوت (état, « ال », position).
+- **Présent après لن / لم / لا** : `{ t: 'لَنْ', f: 'harfNasb', lab: 'حرف نفي ونصب واستقبال' }` puis `f: 'fiilMudariNasb'` ; `harfJazm` + `fiilMudariJazm` pour لم ; `harfNafy` + `fiilMudari` pour لا.
+- **Duel et pluriels** : écrire le nom sans terminaison et ajouter `decl` : `muthanna` (`الطَّالِب` → الطَّالِبَانِ), `jamMudhakkar` (`الْفَائِز` → الْفَائِزِينَ), `jamMuannath` (`الْمُعَلِّمَات`). Pour la traduction, la clé est `mot|decl` (ex. `الطالب|muthanna`).
 - **إنّ et ses sœurs / كان et ses sœurs** : ajouter `nasikh: 'inna'` ou `nasikh: 'kana'` à la phrase ; pour une sœur, préciser l’étiquette : `lab: 'حرف ترجٍّ ونصب'`.
 - **Traduction mot à mot** : ajouter chaque mot nouveau (sans voyelles) dans `gloss` de `src/data/fr.ts`. Le test signale tout mot sans traduction.
 
-Fonctions disponibles (`f`) : `mubtada`, `khabar`, `fiil`, `fiilMudari`, `fiilAmr`, `fail`, `maful`, `harfJarr`, `majrur`, `harfInna`, `ismInna`, `khabarInna`, `fiilNaqis`, `ismKana`, `khabarKana`.
+Fonctions disponibles (`f`) : `mubtada`, `khabar`, `fiil`, `fiilMudari`, `fiilAmr`, `fail`, `maful`, `harfJarr`, `majrur`, `harfInna`, `ismInna`, `khabarInna`, `fiilNaqis`, `ismKana`, `khabarKana`, `hal`, `naat`, `harfNasb`, `harfJazm`, `harfNafy`, `fiilMudariNasb`, `fiilMudariJazm`.
 
 Enfin, ajoutez l’expected dans `tests/engine.test.ts` (objet `expected`) : c’est la phrase entièrement vocalisée telle qu’un enseignant l’écrirait. Si le moteur ne produit pas exactement ce texte, le test échoue.
 
@@ -78,7 +83,7 @@ L’unité apparaît automatiquement sur le plateau, et intervient dans toute ph
 
 ## 5. Ajouter une classe de déclinaison (duel, pluriels…)
 
-Fichier : `src/data/grammar.ts`, objet `DECLENSIONS`. Pour l’instant, les marques sont des voyelles courtes. Le duel et les pluriels sains utilisent des **lettres** (ا / ي / و / ون / ين) : il faudra étendre `render()` et `checkMark()` dans `src/engine/grammar.ts` avec ces marques. Le reste du jeu (cartes, unités, bilan) n’a pas à changer. À faire avec des exemples validés par l’enseignant.
+Fichier : `src/data/grammar.ts`, objet `DECLENSIONS`. Chaque classe donne la marque de chaque état (voyelle, soukoûn ou lettre `alif` / `waw` / `ya`), `noTanwin` si elle ne prend jamais le tanwîn, `suffix` pour écrire les terminaisons-lettres (`aa` → « َانِ »), et `why` pour l’i’rab (« نيابة عن الضمة لأنه مثنى »). Déjà en place : `mufrad`, `mudari`, `muthanna`, `jamMudhakkar`, `jamMuannath`. Les boutons-lettres (alif, wâw, yâ’) n’apparaissent que dans les phrases qui ont un duel ou un pluriel masculin.
 
 ## 6. Ajouter une zone
 

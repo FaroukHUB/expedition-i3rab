@@ -105,5 +105,45 @@ export const UNITS: Unit[] = [
     "crew": [],
     "mission": "تبحث عن الكلمة التي تبيّن الهيئة",
     "missionFr": "Repère le mot qui dit « comment » était quelqu’un pendant l’action (mansoûb)."
+  },
+  {
+    "id": "lan",
+    "kind": "air",
+    "ar": "لن وأخواتها",
+    "fr": "Lan et ses sœurs",
+    "target": "fiilMudariNasb",
+    "gov": "harfNasb",
+    "effect": "nasb",
+    "rule": "r-lan",
+    "captain": "القائد لن",
+    "coat": "#7c3aed",
+    "canon": "الفعل",
+    "crew": [
+      "لن",
+      "أن",
+      "كي"
+    ],
+    "mission": "تنصب الفعل المضارع الذي بعدها",
+    "missionFr": "Met au nasb le verbe au présent qui la suit."
+  },
+  {
+    "id": "lam",
+    "kind": "air",
+    "ar": "لم وأخواتها",
+    "fr": "Lam et ses sœurs",
+    "target": "fiilMudariJazm",
+    "gov": "harfJazm",
+    "effect": "jazm",
+    "rule": "r-lam",
+    "captain": "القائد لم",
+    "coat": "#4338ca",
+    "canon": "الفعل",
+    "crew": [
+      "لم",
+      "لمّا",
+      "لا الناهية"
+    ],
+    "mission": "تجزم الفعل المضارع الذي بعدها",
+    "missionFr": "Met au jazm le verbe au présent qui la suit (soukoûn)."
   }
 ];

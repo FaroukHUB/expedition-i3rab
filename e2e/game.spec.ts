@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { FUNCS } from '../src/data/grammar';
 import * as E from '../src/engine/grammar';
 import { SENTENCES } from '../src/data/sentences';
 
@@ -10,7 +11,7 @@ async function playMission(page: Page, mid: string, opts: { drag?: boolean; mist
   await page.click(`.tray [data-isl="${s.structure}"]`);
   await page.click('[data-act=next]');
   for (const w of s.w) {                                                     // cartes
-    if (E.isDecl(w) === false && !w.ghost && ['harfInna', 'fiilNaqis'].includes(w.f)) continue;
+    if (FUNCS[w.f].given) continue;
     const card = page.locator(`.card[data-c="${w.f}"]`), target = page.locator(`.sent [data-w="${w.id}"]`);
     if (opts.drag) {
       await card.scrollIntoViewIfNeeded(); await target.scrollIntoViewIfNeeded().catch(() => {});
@@ -57,7 +58,7 @@ test('accueil en français, puis bascule en arabe', async ({ page }) => {
   await expect(page.locator('#bStart')).toContainText('ابدأ الرحلة');
 });
 
-for (const mid of ['n1', 'p1', 'v1', 'm1', 'a1', 'i3', 'k3', 'j1', 'a2', 'h1', 'h3']) {
+for (const mid of ['n1', 'p1', 'v1', 'm1', 'a1', 'i3', 'k3', 'j1', 'a2', 'h1', 'h3', 'l2', 'l4', 't3', 'r2', 'r3', 'd1', 'd4']) {
   test(`mission ${mid} jouable de bout en bout`, async ({ page }) => {
     await page.goto('/'); await page.click('#bMap'); await page.click(`.stop[data-m="${mid}"]`);
     await playMission(page, mid, { drag: mid === 'p1', mistakes: mid === 'i3' });

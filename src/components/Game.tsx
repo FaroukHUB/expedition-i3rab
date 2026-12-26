@@ -2,13 +2,13 @@
    Toute la validation passe par src/engine/grammar.ts ; ce composant ne fait qu'afficher. */
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import * as E from '../engine/grammar';
-import { FUNCS, MARKS, MARK_ORDER, STATES, SIGN_NAMES } from '../data/grammar';
+import { FUNCS, MARKS, LETTER_MARKS as LETTERS, STATES, SIGN_NAMES } from '../data/grammar';
 import { CHAPTERS, GRADES } from '../data/chapters';
 import { RULES } from '../data/rules';
 import { UNITS } from '../data/units';
 import { SENTENCES } from '../data/sentences';
 import { FR } from '../data/fr';
-import type { FuncId, MarkAnswer, Structure, Unit } from '../engine/types';
+import type { FuncId, MarkAnswer, MarkId, Structure, Unit } from '../engine/types';
 import type { Progress } from '../engine/progress';
 import { Ar, useLang } from '../ui/i18n';
 import { CannonIcon, GradeImg, Icon, Img, LockIcon, Stamp, Star, asset } from '../ui/art';
@@ -133,8 +133,8 @@ export default function Game(p: Props) {
       const placed = { ...S.current.placed, [wid]: func };
       up({ placed, selCard: null }); anim(wid, 'flash');
       if (cardsDone(placed)) right('أحسنت! كل كلمة في مكانها.', 'Bravo ! Chaque mot a sa fonction.');
-      else right(praise(gs.wins) + ' ' + nmA + ' ' + E.label(s, w.f) + (w.ghost ? ': الفاعل هنا مختبئ، تقديره «أنت».' : '.'),
-        praise(gs.wins) + ' ' + wq(w) + (w.ghost ? ' : le sujet est caché, c’est « anta » (toi) qui fait l’action. C’est le ' : ' est le ') + E.labelFr(s, w.f) + ' (' + E.label(s, w.f) + ') : ' + E.glossFn(s, w.f) + '.');
+      else right(praise(gs.wins) + ' ' + nmA + ' ' + E.label(s, w.f) + (w.ghost ? ': الفاعل هنا مختبئ، تقديره «' + E.ghostOf(w)[0] + '».' : '.'),
+        praise(gs.wins) + ' ' + wq(w) + (w.ghost ? ' : le sujet est caché, c’est « ' + E.ghostOf(w)[1] + ' » (' + E.ghostOf(w)[2] + ') qui fait l’action. C’est le ' : ' est le ') + E.labelFr(s, w.f) + ' (' + E.label(s, w.f) + ') : ' + E.glossFn(s, w.f) + '.');
     } else if (r.key === 'givenWord') {
       fb('info', nmA + ' ' + E.wordLabel(s, w) + '، ولها بطاقتها. اختر كلمة أخرى.', wq(w) + ' a déjà son étiquette. Choisis un autre mot.');
     } else {
@@ -221,16 +221,21 @@ export default function Game(p: Props) {
     }, reduce ? 0 : 650);
   }
   function unitExplain(u: Unit, w: ReturnType<typeof E.word>) {
-    const word = E.plain(w.t), N = E.toolName(s), Nf = E.toolTr(s);
+    const word = E.plain(w.t), N = E.toolName(s), Nf = E.toolTr(s), sg = E.signOf(w)!, em = E.expectedMark(w) as MarkId;
+    const tw = MARKS[em].tanwin, sAr = SIGN_NAMES[sg] + (tw ? ' (مع التنوين)' : ''), sFr = FR.signs[sg] + (tw ? ' avec le tanwîn' : '');
+    const niyAr = E.isNiyaba(w) ? ' ' + E.declOf(w).why![0] : '', niyFr = E.isNiyaba(w) ? ', ' + E.declOf(w).why![1] : '';
     if (u.id === 'inna' || u.id === 'kana') {
       const arw = E.original(s)!.map(x => E.render(x)).join(' ') + '  ←  ' + E.sentenceText(s);
-      if (u.id === 'inna') return { arw, ar: 'دخلت «' + N + '» على المبتدأ «' + word + '» فصار اسمَها منصوبًا، وعلامة نصبه الفتحة. والخبر يبقى مرفوعًا ويصير خبرَ ' + N + '.', fr: 'Avant / après : « ' + N + ' » (' + Nf + ') s’est placé devant le moubtada’ « ' + word + ' ». Il devient l’ism de ' + Nf + ' et passe au mansoûb : sa fin prend une fatha. Le khabar, lui, reste marfoû’.' };
-      return { arw, ar: 'دخلت «' + N + '» فبقي الاسم مرفوعًا وصار اسمَها، وصار الخبر «' + word + '» خبرَها منصوبًا، وعلامة نصبه الفتحة (تنوين الفتح).', fr: 'Avant / après : « ' + N + ' » (' + Nf + ') est arrivé. Le sujet reste marfoû’ (c’est l’ism de ' + Nf + '), mais le khabar « ' + word + ' » devient mansoûb : il prend un tanwîn fath (ـًا).' };
+      if (u.id === 'inna') return { arw, ar: 'دخلت «' + N + '» على المبتدأ «' + word + '» فصار اسمَها منصوبًا، وعلامة نصبه ' + sAr + niyAr + '. والخبر يبقى مرفوعًا ويصير خبرَ ' + N + '.', fr: 'Avant / après : « ' + N + ' » (' + Nf + ') s’est placé devant le moubtada’ « ' + word + ' ». Il devient l’ism de ' + Nf + ' et passe au mansoûb : sa marque est ' + sFr + niyFr + '. Le khabar, lui, reste marfoû’.' };
+      return { arw, ar: 'دخلت «' + N + '» فبقي الاسم مرفوعًا وصار اسمَها، وصار الخبر «' + word + '» خبرَها منصوبًا، وعلامة نصبه ' + sAr + niyAr + '.', fr: 'Avant / après : « ' + N + ' » (' + Nf + ') est arrivé. Le sujet reste marfoû’ (c’est l’ism de ' + Nf + '), mais le khabar « ' + word + ' » devient mansoûb : sa marque est ' + sFr + niyFr + '.' };
     }
-    if (u.id === 'maful') return { arw: undefined, ar: '«' + word + '» وقع عليه الفعل، فهو مفعول به منصوب، وعلامة نصبه الفتحة' + (w.def ? '.' : ' (تنوين الفتح).'), fr: '« ' + word + ' » (' + E.gloss(w) + ') subit l’action : c’est le maf’oûl bihi. Il est mansoûb et prend ' + (w.def ? 'une fatha.' : 'un tanwîn fath (ـًا).') };
-    const g = E.plain(E.word(s, w.gov!).t);
-    return { arw: undefined, ar: 'أطلق البحّار «' + g + '» مدفعه على الكلمة التي بعده «' + word + '» فجرّها، وعلامة جرها الكسرة.', fr: 'L’équipier « ' + g + ' » (' + crewTr(g) + ') a tiré sur le mot juste après lui, « ' + word + ' » : ce nom devient majroûr et prend une kasra.' };
+    if (u.id === 'maful') return { arw: undefined, ar: '«' + word + '» وقع عليه الفعل، فهو مفعول به منصوب، وعلامة نصبه ' + sAr + niyAr + '.', fr: '« ' + word + ' » (' + E.gloss(w) + ') subit l’action : c’est le maf’oûl bihi. Il est mansoûb ; sa marque est ' + sFr + niyFr + '.' };
+    if (u.id === 'hal') return { arw: undefined, ar: '«' + word + '» يبيّن هيئة صاحبه حين وقع الفعل، فهو حال منصوب، وعلامة نصبه ' + sAr + '.', fr: '« ' + word + ' » (' + E.gloss(w) + ') dit comment était quelqu’un pendant l’action : c’est le hâl. Il est mansoûb ; sa marque est ' + sFr + '.' };
+    const gw = E.govWord(s, u) ?? (w.gov ? E.word(s, w.gov) : undefined), g = gw ? E.plain(gw.t) : '';
+    if (u.id === 'lan' || u.id === 'lam') return { arw: undefined, ar: 'أطلق البحّار «' + g + '» مدفعه على الفعل المضارع «' + word + '» ف' + (u.effect === 'jazm' ? 'جزمه' : 'نصبه') + '، وعلامة ' + (u.effect === 'jazm' ? 'جزمه' : 'نصبه') + ' ' + SIGN_NAMES[sg] + '.', fr: 'L’équipier « ' + g + ' » (' + crewTr(g) + ') a tiré sur le verbe au présent « ' + word + ' » : il devient ' + ST[u.effect][1] + ' et prend ' + FR.signs[sg] + '.' };
+    return { arw: undefined, ar: 'أطلق البحّار «' + g + '» مدفعه على الكلمة التي بعده «' + word + '» فجرّها، وعلامة جرها ' + sAr + niyAr + '.', fr: 'L’équipier « ' + g + ' » (' + crewTr(g) + ') a tiré sur le mot juste après lui, « ' + word + ' » : ce nom devient majroûr ; sa marque est ' + sFr + niyFr + '.' };
   }
+
 
   /* ---------- étape 5 : harakât ---------- */
   function onMark(k: MarkAnswer) {
@@ -238,12 +243,13 @@ export default function Game(p: Props) {
     if (r.ok) {
       if (k === 'mabni') {
         up(g => ({ mabniOk: { ...g.mabniOk, [wid]: true } }));
-        right('صحيح! ' + nm + ' ' + (w.mabni ? w.nat + ' مبني على ' + w.mabni + '، لا تتغيّر حركته، وهو في محل رفع.' : E.wordLabel(s, w) + ' مبني على ' + F.mabni + '.'),
-          'Exact ! ' + nmF + ' est mabnî : sa fin ne change jamais. ' + (w.mabni ? 'C’est un ' + FR.nat[w.nat!] + ' ; comme il est moubtada’, on dit qu’il est « en position de raf’ ».' : 'C’est ' + E.wordLabelFr(s, w) + ', toujours terminé par ' + FR.bina[F.mabni!] + '.'));
+        right('صحيح! ' + nm + ' ' + (w.mabni ? w.nat + ' مبني على ' + w.mabni + '، لا تتغيّر حركته، وهو في محل ' + STATES[st!].mahall + '.' : E.wordLabel(s, w) + ' مبني على ' + F.mabni + '.'),
+          'Exact ! ' + nmF + ' est mabnî : sa fin ne change jamais. ' + (w.mabni ? 'C’est un ' + FR.nat[w.nat!] + ' ; comme il est ' + E.labelFr(s, w.f) + ', on dit qu’il est « en position de ' + FR.states[st!][1] + ' ».' : 'C’est ' + E.wordLabelFr(s, w) + ', toujours terminé par ' + FR.bina[F.mabni!] + '.'));
       } else {
         up(g => ({ revealed: { ...g.revealed, [wid]: true } }));
-        right(praise(gs.wins) + ' «' + E.render(w) + '» ' + E.label(s, w.f) + ' ' + ST[st!][0] + '، وعلامة ' + STATES[st!].sign + ' ' + SIGN_NAMES[E.signOf(w)!] + (w.def || F.verb ? '.' : '، وجاءت بالتنوين لأنها نكرة.'),
-          praise(gs.wins) + ' « ' + E.render(w) + ' » est ' + E.labelFr(s, w.f) + ', donc ' + ST[st!][1] + ' : sa marque est ' + FR.signs[E.signOf(w)!] + (w.def || F.verb ? '.' : ', avec un tanwîn car le mot est indéfini (sans « al- »).'));
+        const tw = MARKS[k].tanwin, niy = E.isNiyaba(w);
+        right(praise(gs.wins) + ' «' + E.render(w) + '» ' + E.label(s, w.f) + ' ' + ST[st!][0] + '، وعلامة ' + STATES[st!].sign + ' ' + SIGN_NAMES[E.signOf(w)!] + (niy ? ' ' + E.declOf(w).why![0] : '') + (tw ? '، وجاءت بالتنوين لأنها نكرة.' : '.'),
+          praise(gs.wins) + ' « ' + E.render(w) + ' » est ' + E.labelFr(s, w.f) + ', donc ' + ST[st!][1] + ' : sa marque est ' + FR.signs[E.signOf(w)!] + (niy ? ', ' + E.declOf(w).why![1] : '') + (tw ? ', avec un tanwîn car le mot est indéfini (sans « al- »).' : '.'));
       }
       anim(wid, 'flash');
       setTimeout(() => up(g => ({ hI: g.hI + 1, badMarks: [] })), 650);
@@ -255,11 +261,20 @@ export default function Game(p: Props) {
       isMabni: [nm + ' ' + (w.mabni ? w.nat : E.wordLabel(s, w)) + '، وهي مبنية: لا تتغيّر حركة آخرها مهما كان موقعها. اختر «مبني».', nmF + ' est ' + (w.mabni ? 'un ' + FR.nat[w.nat!] : E.wordLabelFr(s, w)) + ' : c’est un mot mabnî, sa fin ne change jamais. Choisis « mabnî ».'],
       isMurab: [nm + ' ' + E.label(s, w.f) + '، وهي معربة: تتغيّر حركة آخرها حسب موقعها. اختر حركتها.', nmF + ' est ' + E.labelFr(s, w.f) + ' : c’est un mot mou’rab, sa fin change selon sa fonction. Choisis sa voyelle.'],
       sukunNoun: ['السكون لا يكون علامة إعراب في الأسماء. ' + nm + ' ' + E.label(s, w.f) + ' ' + (st ? ST[st][0] : '') + '.', 'Le soukoûn n’est jamais la marque d’un nom. ' + nmF + ' est ' + E.labelFr(s, w.f) + ', donc ' + (st ? ST[st][1] : '') + '.'],
-      sukunVerb: ['السكون علامة الجزم، ويأتي بعد «لم» مثلًا. وهنا ' + nm + ' فعل مضارع مرفوع.', 'Le soukoûn sert au jazm (par exemple après « لم »). Ici, ' + nmF + ' est un verbe au présent marfoû’.'],
+      sukunVerb: ['السكون علامة الجزم، ويأتي بعد «لم» مثلًا. وهنا ' + nm + ' فعل مضارع ' + (st ? ST[st][0] : '') + '.', 'Le soukoûn sert au jazm (par exemple après « لم »). Ici, ' + nmF + ' est un verbe au présent ' + (st ? ST[st][1] : '') + '.'],
       verbNoTanwin: ['الحركة صحيحة، لكن الفعل لا يأخذ التنوين أبدًا.', 'Bonne voyelle, mais un verbe ne prend jamais de tanwîn.'],
       needTanwin: ['اخترت الحركة الصحيحة، لكن ' + nm + ' نكرة ليس فيها «ال»، فتحتاج إلى التنوين.', 'Bonne voyelle ! Mais ' + nmF + ' est indéfini (il n’a pas « al- ») : il lui faut le tanwîn.'],
       noTanwinDef: ['الحركة صحيحة، لكن ' + nm + ' معرّفة بـ«ال»، فلا تنوين فيها.', 'Bonne voyelle ! Mais ' + nmF + ' commence par « al- » : pas de tanwîn.'],
-      wrongState: [nm + ' ' + E.label(s, w.f) + '، و' + E.defLabel(s, w.f) + ' ' + (st ? ST[st][0] : '') + '. تذكّر: الضمة للرفع، والفتحة للنصب، والكسرة للجر.', nmF + ' est ' + E.labelFr(s, w.f) + ', et le ' + E.labelFr(s, w.f) + ' est ' + (st ? ST[st][1] : '') + '. Rappel : damma pour le raf’, fatha pour le nasb, kasra pour le jarr.']
+      wrongState: w.f === 'naat' && w.of
+        ? [nm + ' نعت لـ«' + E.plain(E.word(s, w.of).t) + '»، والنعت يتبع منعوته: ' + (st ? ST[st][0] : '') + ' مثله.', nmF + ' est le na’t de « ' + E.plain(E.word(s, w.of).t) + ' » : il le suit, donc il est ' + (st ? ST[st][1] : '') + ' comme lui.']
+        : E.isNiyaba(w)
+        ? [nm + ' ' + E.declOf(w).ar + '، و' + E.defLabel(s, w.f) + ' ' + (st ? ST[st][0] : '') + '، وعلامته ' + SIGN_NAMES[E.signOf(w)!] + ' ' + E.declOf(w).why![0] + '.', nmF + ' est ' + E.labelFr(s, w.f) + ', donc ' + (st ? ST[st][1] : '') + ' ; sa marque est ' + FR.signs[E.signOf(w)!] + ', ' + E.declOf(w).why![1] + '.']
+        : [nm + ' ' + E.label(s, w.f) + '، و' + E.defLabel(s, w.f) + ' ' + (st ? ST[st][0] : '') + '. تذكّر: الضمة للرفع، والفتحة للنصب، والكسرة للجر، والسكون للجزم.', nmF + ' est ' + E.labelFr(s, w.f) + ', et le ' + E.labelFr(s, w.f) + ' est ' + (st ? ST[st][1] : '') + '. Rappel : damma pour le raf’, fatha pour le nasb, kasra pour le jarr, soukoûn pour le jazm.'],
+      needLetter: [nm + ' ' + E.declOf(w).ar + '، وعلامته حرف وليست حركة: ' + SIGN_NAMES[E.signOf(w)!] + '.', nmF + ' est ' + E.declOf(w).why![1].replace('parce que c’est ', '') + ' : sa marque n’est pas une voyelle, c’est une lettre (' + FR.signs[E.signOf(w)!] + ').'],
+      notLetter: [nm + ' ليس مثنى ولا جمع مذكر سالمًا، فعلامته حركة لا حرف.', nmF + ' n’est ni un duel, ni un pluriel masculin régulier : sa marque est une voyelle, pas une lettre.'],
+      wrongLetter: [nm + ' ' + E.declOf(w).ar + ' ' + (st ? ST[st][0] : '') + '. تذكّر: ' + (w.decl === 'muthanna' ? 'المثنى يُرفع بالألف ويُنصب ويُجرّ بالياء.' : 'جمع المذكر السالم يُرفع بالواو ويُنصب ويُجرّ بالياء.'), nmF + ' est ' + (st ? ST[st][1] : '') + '. Rappel : ' + (w.decl === 'muthanna' ? 'le duel prend l’alif au raf’, et le yâ’ au nasb et au jarr.' : 'le pluriel masculin prend le wâw au raf’, et le yâ’ au nasb et au jarr.')],
+      noTanwinDecl: ['الحركة صحيحة، لكن ' + E.declOf(w).ar + ' لا يأخذ التنوين.', 'Bonne voyelle ! Mais ' + E.declOf(w).why![1].replace('parce que c’est ', '') + ' ne prend pas de tanwîn.'],
+      isJazm: [nm + ' فعل مضارع جاء بعد «' + E.plain(s.w[s.w.indexOf(w) - 1]?.t ?? '') + '»، فهو مجزوم، وعلامة جزمه السكون.', nmF + ' est un verbe au présent placé après « ' + E.plain(s.w[s.w.indexOf(w) - 1]?.t ?? '') + ' » : il est majzoûm, sa marque est le soukoûn.']
     };
     up(g => ({ badMarks: [...g.badMarks, k] }));
     const m = M[r.key!];
@@ -278,10 +293,11 @@ export default function Game(p: Props) {
     }
     up(g => ({ badOpts: [...g.badOpts, i] }));
     let m: [string, string];
-    if (w.ghost) m = ['الفاعل هنا لا يُرى: إنه ضمير مستتر تقديره «أنت»، فلا علامة ظاهرة.', 'Le sujet ne se voit pas : c’est un pronom caché, « anta » (toi). Il n’a donc aucune marque visible.'];
+    if (w.ghost) m = ['الفاعل هنا لا يُرى: إنه ضمير مستتر تقديره «' + E.ghostOf(w)[0] + '»، فلا علامة ظاهرة.', 'Le sujet ne se voit pas : c’est un pronom caché, « ' + E.ghostOf(w)[1] + ' » (' + E.ghostOf(w)[2] + '). Il n’a donc aucune marque visible.'];
     else if ((F.mabni || w.mabni) && o.includes('وعلامة')) m = ['هذه الكلمة مبنية: لا نقول «وعلامة رفعه»، بل نقول «مبني على...».', 'Ce mot est mabnî : on ne parle pas de « sa marque », on dit « mabnî sur… ».'];
-    else if (w.mabni) m = ['المبتدأ مكانه رفع، فنقول: في محل رفع.', 'Le moubtada’ est toujours en position de raf’ : on dit « fî mahall raf’ ».'];
-    else if (F.mabni) m = ['انتبه: الماضي مبني على الفتح، والأمر مبني على السكون، و«في» و«إلى» مبنيان على السكون.', 'Attention : le passé est mabnî sur la fatha, l’impératif sur le soukoûn, et « في » / « إلى » sur le soukoûn.'];
+    else if (w.mabni) m = [E.defLabel(s, w.f) + ' مكانه ' + STATES[E.stateOf(w)!].mahall + '، فنقول: في محل ' + STATES[E.stateOf(w)!].mahall + '.', 'Le ' + E.labelFr(s, w.f) + ' est en position de ' + FR.states[E.stateOf(w)!][1] + ' : on dit « fî mahall ' + FR.states[E.stateOf(w)!][1] + ' ».'];
+    else if (F.mabni) m = ['انتبه: الماضي مبني على الفتح، والأمر مبني على السكون، والحروف كلها مبنية.', 'Attention : le passé est mabnî sur la fatha, l’impératif sur le soukoûn, et les particules sont toutes mabnî.'];
+    else if (E.isNiyaba(w)) m = ['انظر إلى آخر الكلمة: ' + E.declOf(w).ar + ' لها علامة خاصة. ' + E.irab(s, w) + '.', 'Regarde la fin du mot : ' + E.declOf(w).why![1].replace('parce que c’est ', '') + ' a une marque spéciale. ' + E.irabFr(s, w) + '.'];
     else if (o.startsWith(E.label(s, w.f))) m = ['الوظيفة صحيحة، لكن انتبه إلى الحالة: مرفوع أم منصوب أم مجرور؟', 'La fonction est juste, mais regarde l’état : marfoû’, mansoûb ou majroûr ?'];
     else m = ['انظر إلى وظيفة الكلمة: ما البطاقة التي وضعتها عليها؟', 'Regarde la fonction du mot : quelle carte lui as-tu donnée tout à l’heure ?'];
     wrong(m[0], m[1], { ar: 'إعراب ' + (w.ghost ? 'الفاعل المستتر' : '«' + E.plain(w.t) + '»') + ': اختيار «' + o + '»', fr: 'Mauvaise justification pour ' + wq(w) + ' : « ' + jOpts.fr[o] + ' ».' }, w.id);
@@ -343,6 +359,7 @@ export default function Game(p: Props) {
       case 'harakat': {
         if (hDone) return t('أحسنت! كل الحركات في مكانها.', 'Bravo ! Toutes les voyelles sont placées.');
         const w = E.word(s, gs.hQ[gs.hI]);
+        if (E.marksFor(s).length > 7) return t('آخر كلمة «' + E.plain(w.t) + '»: ما علامتها؟ حركة أم حرف؟ أم هي مبنية لا تتغيّر؟', 'Quelle marque à la fin de « ' + E.plain(w.t) + ' » : une voyelle, ou une lettre (alif, wâw, yâ’) ? Ou bien ce mot est-il mabnî ?');
         return t('آخر كلمة «' + E.plain(w.t) + '»: ما حركتها؟ أم هي مبنية لا تتغيّر؟', 'Quelle voyelle à la fin de « ' + E.plain(w.t) + ' » ? Ou bien ce mot est-il mabnî (il ne change jamais) ?');
       }
       case 'justify': {
@@ -389,9 +406,9 @@ export default function Game(p: Props) {
       return capCard;
     }
     if (step === 'harakat' && !hDone) return (
-      <>{MARK_ORDER.map(k => (
+      <>{E.marksFor(s).map(k => (
         <button key={k} className={'mark' + (gs.badMarks.includes(k) ? ' bad' : '')} data-m={k} onClick={() => onMark(k)}>
-          <span className="g">◌{MARKS[k].ch}</span><span className="n">{isFr ? FR.marks[k] : MARKS[k].ar}</span>{isFr && <span className="n2">{MARKS[k].ar}</span>}
+          <span className="g">{(LETTERS as string[]).includes(k) ? 'ـ' + MARKS[k].ch : '◌' + MARKS[k].ch}</span><span className="n">{isFr ? FR.marks[k] : MARKS[k].ar}</span>{isFr && <span className="n2">{MARKS[k].ar}</span>}
         </button>))}
         <button className={'mark lock' + (gs.badMarks.includes('mabni') ? ' bad' : '')} data-m="mabni" onClick={() => onMark('mabni')}><LockIcon /><span className="n">{L('مبني', 'mabnî')}</span><span className="n2 ui">{L('لا تتغيّر', 'ne change pas')}</span></button></>
     );

@@ -12,7 +12,7 @@ const nfc = (s: string) => s.normalize('NFC');
 const eqAr = (a: string, b: string, m?: string) => assert.strictEqual(nfc(a), nfc(b), m);
 
 // ---- Données
-t('25 missions, 8 zones', () => { assert.strictEqual(I.SENTENCES.length, 25); I.CHAPTERS.forEach(c => assert(I.SENTENCES.some(s => s.chapter === c.id))); });
+t('41 missions, 12 zones', () => { assert.strictEqual(I.SENTENCES.length, 41); assert.strictEqual(I.CHAPTERS.length, 12); I.CHAPTERS.forEach(c => assert(I.SENTENCES.some(s => s.chapter === c.id))); });
 I.SENTENCES.forEach(s => t('intégrité ' + s.id, () => assert.deepStrictEqual(I.validateSentence(s), [])));
 
 // ---- Phrases attendues (texte complet vocalisé)

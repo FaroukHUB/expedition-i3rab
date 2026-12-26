@@ -85,6 +85,36 @@ export const FR: FrLayer = {
       "khabar {N}",
       "l’attribut de « {N} »",
       "Cherche le mot qui nous apprend quelque chose sur le sujet de « {N} »."
+    ],
+    "naat": [
+      "na’t",
+      "l’adjectif : il décrit le nom juste avant et le suit",
+      "Cherche le mot qui décrit le nom placé juste avant lui."
+    ],
+    "harfNasb": [
+      "harf nasb",
+      "particule qui rend le présent mansoûb",
+      ""
+    ],
+    "harfJazm": [
+      "harf jazm",
+      "particule qui rend le présent majzoûm",
+      ""
+    ],
+    "harfNafy": [
+      "harf nafy",
+      "particule de négation (ne… pas)",
+      ""
+    ],
+    "fiilMudariNasb": [
+      "fi’l moudâri’",
+      "le verbe au présent (après une particule de nasb)",
+      "Cherche le verbe au présent placé juste après la particule."
+    ],
+    "fiilMudariJazm": [
+      "fi’l moudâri’",
+      "le verbe au présent (après une particule de jazm)",
+      "Cherche le verbe au présent placé juste après la particule."
     ]
   },
   "states": {
@@ -99,12 +129,20 @@ export const FR: FrLayer = {
     "jarr": [
       "majroûr",
       "jarr"
+    ],
+    "jazm": [
+      "majzoûm",
+      "jazm"
     ]
   },
   "signs": {
     "damma": "la damma",
     "fatha": "la fatha",
-    "kasra": "la kasra"
+    "kasra": "la kasra",
+    "sukun": "le soukoûn",
+    "alif": "l’alif",
+    "waw": "le wâw",
+    "ya": "le yâ’"
   },
   "bina": {
     "الفتح": "la fatha",
@@ -114,11 +152,15 @@ export const FR: FrLayer = {
   },
   "nat": {
     "ضمير منفصل": "pronom personnel",
-    "اسم إشارة": "démonstratif"
+    "اسم إشارة": "démonstratif",
+    "اسم موصول": "pronom relatif"
   },
   "labs": {
     "حرف توكيد ونصب": "particule d’insistance (harf tawkîd wa nasb)",
-    "حرف ترجٍّ ونصب": "particule d’espoir (harf tarajjî wa nasb)"
+    "حرف ترجٍّ ونصب": "particule d’espoir (harf tarajjî wa nasb)",
+    "حرف نفي ونصب واستقبال": "particule qui nie le futur (lan) et rend le verbe mansoûb",
+    "حرف نفي وجزم وقلب": "particule qui nie le passé (lam) et rend le verbe majzoûm",
+    "حرف نفي": "particule de négation (lâ)"
   },
   "tools": {
     "إن": "inna",
@@ -133,7 +175,10 @@ export const FR: FrLayer = {
     "sk": "soukoûn",
     "un": "tanwîn damm",
     "an": "tanwîn fath",
-    "in": "tanwîn kasr"
+    "in": "tanwîn kasr",
+    "aa": "alif",
+    "ww": "wâw",
+    "yy": "yâ’"
   },
   "gloss": {
     "جاء": "est venu",
@@ -179,6 +224,34 @@ export const FR: FrLayer = {
     "إلى": "vers, à",
     "المدرسة": "l’école",
     "اجلس": "assieds-toi !",
-    "أنت": "toi (caché)"
+    "أنت": "toi (caché)",
+    "لن": "ne… pas (futur)",
+    "يكذب": "ment",
+    "المسلم": "le musulman",
+    "لم": "ne… pas (passé)",
+    "يحضر": "vient",
+    "لا": "ne… pas",
+    "يترك": "délaisse",
+    "الصلاة": "la prière",
+    "المجتهد": "travailleur",
+    "مفيد": "utile",
+    "الكبير": "grand(e)",
+    "الذي": "celui qui",
+    "نجح": "a réussi",
+    "التي": "celle qui",
+    "تقرأ": "lit (elle)",
+    "معلمة": "une enseignante",
+    "كافأ": "a récompensé",
+    "الفائز|jamMudhakkar": "les gagnants",
+    "المسلم|jamMudhakkar": "les musulmans",
+    "صادق|jamMudhakkar": "sincères",
+    "المعلمات": "les enseignantes",
+    "مجتهدات": "travailleuses",
+    "نظر": "a regardé",
+    "العصفور|muthanna": "les deux moineaux",
+    "الأولاد": "les enfants",
+    "الحديقة": "le jardin",
+    "الطالب|muthanna": "les deux élèves",
+    "هي": "elle (cachée)"
   }
 };

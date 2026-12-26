@@ -81,5 +81,55 @@ export const RULES: Record<string, Rule> = {
     "ar": "الاسم النكرة (بلا «ال») يأخذ التنوين، والفعل لا ينوَّن",
     "fr": "Le nom indéfini (sans « al- ») prend le tanwîn ; le verbe, jamais.",
     "src": "قاعدة عامة"
+  },
+  "r-lan": {
+    "ar": "«لن» حرف نفي ونصب واستقبال: تنصب الفعل المضارع، وعلامة نصبه الفتحة",
+    "fr": "« لن » nie le futur et rend le verbe au présent mansoûb : sa marque est la fatha.",
+    "src": "الآجرومية — باب نواصب الفعل"
+  },
+  "r-lam": {
+    "ar": "«لم» حرف نفي وجزم وقلب: تجزم الفعل المضارع، وعلامة جزمه السكون",
+    "fr": "« لم » nie le passé et rend le verbe au présent majzoûm : sa marque est le soukoûn.",
+    "src": "الآجرومية — باب جوازم الفعل"
+  },
+  "r-la": {
+    "ar": "«لا» النافية لا تعمل في الفعل المضارع، فيبقى مرفوعًا",
+    "fr": "« لا » (négation) ne change rien au verbe au présent : il reste marfoû’, avec la damma.",
+    "src": "الآجرومية — باب الأفعال: المضارع مرفوع أبدًا حتى يدخل عليه ناصب أو جازم"
+  },
+  "r-naat": {
+    "ar": "النعت تابع للمنعوت في رفعه ونصبه وخفضه، وتعريفه وتنكيره",
+    "fr": "Le na’t (l’adjectif) suit le nom qu’il décrit : même état (raf’, nasb ou jarr), et avec « al- » seulement si ce nom a « al- ».",
+    "src": "الآجرومية — باب النعت"
+  },
+  "r-mawsul": {
+    "ar": "الاسم الموصول (الذي، التي) مبني، وبعده جملة تسمى صلة الموصول لا محل لها من الإعراب",
+    "fr": "Les pronoms relatifs الذي (celui qui) et التي (celle qui) sont mabnî. La petite phrase qui les suit s’appelle la « sila » : elle n’a pas d’i’rab propre.",
+    "src": "النحو الواضح — الأسماء الموصولة"
+  },
+  "r-mustatir-jawaz": {
+    "ar": "قد يكون الفاعل ضميرًا مستترًا جوازًا تقديره «هو» أو «هي»",
+    "fr": "Le fâ’il peut être un pronom caché, sous-entendu « houwa » (lui) ou « hiya » (elle).",
+    "src": "التحفة السنية — باب الفاعل"
+  },
+  "r-muthanna": {
+    "ar": "المثنى يُرفع بالألف، ويُنصب ويُجرّ بالياء",
+    "fr": "Le duel (deux) prend l’alif (ـانِ) au raf’, et le yâ’ (ـَيْنِ) au nasb et au jarr.",
+    "src": "الآجرومية — باب علامات الإعراب"
+  },
+  "r-jam-mudh": {
+    "ar": "جمع المذكر السالم يُرفع بالواو، ويُنصب ويُجرّ بالياء",
+    "fr": "Le pluriel masculin régulier prend le wâw (ـونَ) au raf’, et le yâ’ (ـِينَ) au nasb et au jarr.",
+    "src": "الآجرومية — باب علامات الإعراب"
+  },
+  "r-jam-muan": {
+    "ar": "جمع المؤنث السالم يُرفع بالضمة، ويُنصب ويُجرّ بالكسرة",
+    "fr": "Le pluriel féminin régulier (ـات) prend la damma au raf’, et la kasra au nasb comme au jarr.",
+    "src": "الآجرومية — باب علامات الإعراب"
+  },
+  "r-taksir": {
+    "ar": "جمع التكسير يُعرب مثل الاسم المفرد: بالضمة والفتحة والكسرة",
+    "fr": "Le pluriel irrégulier (الأولاد…) se comporte comme un nom singulier : damma, fatha, kasra.",
+    "src": "الآجرومية — باب علامات الإعراب"
   }
 };

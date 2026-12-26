@@ -6,7 +6,7 @@
    - auto     : carte bonus dont la réponse est vérifiée par le moteur (src/engine/bonus.ts)
    - tempete  : carte « Événement » qui pose une question auto tirée au hasard
    - famille  : carte bonus validée par les joueurs (mode famille seulement)
-   - reserve  : carte gardée pour plus tard (leçon pas encore dans le jeu, ou doublon) */
+   - reserve  : carte gardée pour plus tard (doublon) */
 import type { BonusKind } from '../engine/bonus';
 
 export interface GameCard {
@@ -54,7 +54,7 @@ export const CARDS: GameCard[] = [
   { id: 'c-haraka-manque', famille: 'Le capitaine enquêteur', texte: 'Une haraka a disparu. Laquelle manque ?', role: 'auto', kind: 'missingHaraka', wide: true },
   { id: 'p-inna', famille: 'Le pouvoir des transformations', texte: 'Transforme cette phrase nominale avec إنّ.', role: 'auto', kind: 'toInna', wide: true },
   { id: 'p-kana', famille: 'Le pouvoir des transformations', texte: 'Transforme cette phrase nominale avec كان.', role: 'famille', nominalOnly: true, wide: true },
-  { id: 'p-naat', famille: 'Le pouvoir des transformations', texte: 'Ajoute un نعت à ce منعوت.', role: 'reserve', wide: true },
+  { id: 'p-naat', famille: 'Le pouvoir des transformations', texte: 'Ajoute un نعت à ce منعوت.', role: 'famille', wide: true },
   { id: 'a-mauvais-mot', famille: 'Attention aux pirates !', texte: 'Un équipage a attaqué le mauvais mot. Trouve son erreur !', role: 'auto', kind: 'wrongTarget', wide: true },
   { id: 'a-canon-inna', famille: 'Attention aux pirates !', texte: 'Le canon de إنّ a touché le خبر. Est-ce correct ?', role: 'auto', kind: 'cannonInna', wide: true },
   { id: 'a-echange', famille: 'Attention aux pirates !', texte: 'Deux mots ont échangé leurs harakât. Retrouve-les !', role: 'auto', kind: 'swapped', wide: true },
@@ -66,7 +66,7 @@ export const CARDS: GameCard[] = [
   { id: 'g2-capitaine', famille: 'Grade', texte: 'Tu deviens Capitaine !', role: 'reserve', wide: true },
   { id: 's-inventer', famille: 'Carte surprise', texte: 'Invente une phrase et donne son île et ses équipages !', role: 'famille', wide: true },
   { id: 's-observer', famille: 'Carte surprise', texte: 'Observe la phrase pendant 20 secondes et explique sa construction.', role: 'famille', timer: 20, wide: true },
-  { id: 's-negation', famille: 'Carte surprise', texte: 'Transforme une phrase en phrase négative avec لا.', role: 'reserve', wide: true }
+  { id: 's-negation', famille: 'Carte surprise', texte: 'Transforme une phrase en phrase négative avec لا.', role: 'famille', wide: true }
 ];
 
 export const cardById = (id: string) => CARDS.find(c => c.id === id)!;

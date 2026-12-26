@@ -13,7 +13,7 @@ import { LangButton, PCOL, ScreenTop, type Session } from './common';
 
 /* ---------------- Accueil ---------------- */
 export function Home(p: { canResume: boolean; onStart: () => void; onFamily: () => void; onMap: () => void; onBook: () => void; onRules: () => void; setLang: (l: 'fr' | 'ar') => void }) {
-  const { L, isFr, lang } = useLang();
+  const { L, isFr, lang, num } = useLang();
   return (
     <section id="home">
       <div className="poster" style={{ backgroundImage: `url(${asset('accueil')})` }}>
@@ -34,7 +34,7 @@ export function Home(p: { canResume: boolean; onStart: () => void; onFamily: () 
         <button className="btn" id="bMap" onClick={p.onMap}>{L('الخريطة', 'La carte')}</button>
         <button className="btn" id="bBook" onClick={p.onBook}>{L('دفتر الرحلة', 'Carnet de bord')}</button>
         <button className="btn ghost" id="bRules" onClick={p.onRules}>{L('القواعد', 'Les règles')}</button>
-        <p className="note">{L('٢٥ مهمة في ٨ مناطق', '25 missions dans 8 zones')}</p>
+        <p className="note">{L(num(SENTENCES.length) + ' مهمة في ' + num(CHAPTERS.length) + ' منطقة', SENTENCES.length + ' missions dans ' + CHAPTERS.length + ' zones')}</p>
       </div>
     </section>
   );

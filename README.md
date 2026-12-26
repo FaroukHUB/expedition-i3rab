@@ -5,7 +5,7 @@ L’enfant commande une expédition : une phrase arabe flotte au milieu de la me
 
 - Interface en **français** par défaut (bouton pour passer en arabe).
 - Chaque mot est traduit, chaque terme est translittéré et expliqué.
-- **25 missions** dans 8 zones (ordre calqué sur *النحو الواضح*), formulations alignées sur *التحفة السنية*, carnet de bord avec tampons et grades.
+- **41 missions** dans 12 zones (ordre calqué sur *النحو الواضح*), dont le présent avec لن / لم / لا, le نعت, les pronoms relatifs, le duel et les pluriels, formulations alignées sur *التحفة السنية*, carnet de bord avec tampons et grades.
 - **Mode famille** de 2 à 6 joueurs sur le même appareil (coopératif ou compétitif).
 - Aucun compte, aucun serveur : la progression reste sur l’appareil.
 
@@ -72,8 +72,8 @@ Les 41 cartes des deux planches sont découpées dans `public/assets/cartes/` et
 
 ## État au 25/12/2026
 
-**Fonctionne :** parcours complet des 22 missions (6 étapes), glisser-déposer des cartes, capitaine → équipier → visée → tir avec animation, harakât avec « mabnî », justification bilingue, bilan, carnet (tampons, 4 grades), mode famille coopératif et compétitif, interface FR/AR, mise en page tablette (panneau latéral) et téléphone.
+**Fonctionne :** parcours complet des 41 missions (6 étapes), glisser-déposer des cartes, capitaine → équipier → visée → tir avec animation, harakât avec « mabnî », justification bilingue, bilan, carnet (tampons, 4 grades), mode famille coopératif et compétitif, interface FR/AR, mise en page tablette (panneau latéral) et téléphone.
 
-**Tests :** 567 tests Vitest et 36 parcours Playwright (18 scénarios × tablette et téléphone) passent.
+**Tests :** 873 tests Vitest et 50 parcours Playwright (25 scénarios × tablette et téléphone) passent.
 
 **Reste à faire :** validation des phrases par un enseignant, translittération à confirmer, sons (désactivés par défaut, à fournir), mode hors ligne (PWA avec service worker), nouvelles zones (relatifs, نعت, duel et pluriels, جوازم).
